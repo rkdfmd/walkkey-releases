@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versionName": "0.3.0",
-  "notes": "• 로그 보내기: 문제가 생기면 기록을 바로 보낼 수 있어요\n• 정보 탭: 업데이트 확인 버튼과 업데이트 내역\n• 빠른 잠금: 더 가까이에서 잠금을 요청해요 (기본 꺼짐)\n• 공유하는 기록에서도 차량번호와 주변 기기 이름을 가려요",
+  "versionCode": 4,
+  "versionName": "0.3.1",
+  "notes": "• 업데이트 확인을 누르면 패치할지 묻는 창이 떠요\n• 설치 허용을 켜고 돌아오면 이어서 패치해요\n• 내 폰: 기종, 시스템, UWB, 월렛 버전을 저절로 읽어요\n• 보내는 로그에서 연결된 기기 이름도 가려요",
   "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk",
-  "sha256": "7e4e456c2a8fb239883df94d9fcebc7c79dbae81ec3687fcb34d09cf35681c4a"
+  "sha256": "5c81d8b06b41d9734f619115353bf7c3e461ab1f6e8a3ea88bac42fb7f3c80cd"
 }
