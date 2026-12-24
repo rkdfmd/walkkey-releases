@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "0.3.3",
-  "notes": "• 차로 돌아오면 1분을 기다리지 않고 바로 열어요\n• 차에 다가오는 것을 더 빨리 알아채요. 해제 버튼이 늦게 나오면 기다렸다가 열어요\n• 문을 닫고 차 옆에 서 있을 때 잠기는 일을 줄였어요\n• 앱 이름이 워크인아웃록으로 바뀌고 새 아이콘이 생겼어요\n• 앱 종료 버튼: 감지와 알림까지 모두 끄고 앱을 완전히 닫아요\n• 차 신호를 찾을 때 주소 대신 장치 이름과 종류, 거리를 보여 줘요\n• 폰이 잠들었다 깨거나 블루투스를 껐다 켜도 스스로 다시 이어져요\n• 홈 화면 위젯이 표시되지 않던 문제를 고쳤어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.3.apk",
-  "sha256": "4f7d3bd396ff6a9c5d0171c065153941d38246f2db5ed094e326f47e4c0ef219"
+  "versionCode": 7,
+  "versionName": "0.3.4",
+  "notes": "• 홈 화면 그림이 쉬지 않고 돌던 것을 고쳐 렉과 배터리 사용을 줄였어요\n• 앱을 나가면 화면과 사진을 메모리에서 바로 비워요\n• 탭을 옮기고 스위치를 누를 때 더 빨리 반응해요\n• 차와 떨어져 있거나 운전 중일 때는 뒤에서 하는 일을 줄였어요\n• 앱 크기를 2.5MB에서 0.4MB로 줄였어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.4.apk",
+  "sha256": "ede84ecca5ff056c9226979a70dbeacce1124bbf4c376b331964ac2bcd39429f"
 }
