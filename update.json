@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "0.3.1",
-  "notes": "• 업데이트 확인을 누르면 패치할지 묻는 창이 떠요\n• 설치 허용을 켜고 돌아오면 이어서 패치해요\n• 내 폰: 기종, 시스템, UWB, 월렛 버전을 저절로 읽어요\n• 보내는 로그에서 연결된 기기 이름도 가려요",
+  "versionCode": 5,
+  "versionName": "0.3.2",
+  "notes": "• 차 옆에서 감지를 켜도 바로 감시를 시작해요\n• 월렛 알림에서 잠금 버튼이 사라져도 마지막 버튼으로 잠금을 요청해요\n• 거리 신호를 찾을 때 내 차로 보이는 신호를 추천해요\n• 이미 잠긴 차에는 다시 요청하지 않아요\n• 로그에 차 신호와 잠금 버튼 상태를 함께 남겨요",
   "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk",
-  "sha256": "5c81d8b06b41d9734f619115353bf7c3e461ab1f6e8a3ea88bac42fb7f3c80cd"
+  "sha256": "34ea47a32763236f56b84b845d80ab76425f6d3b086669928aacc41fdff81e4c"
 }
