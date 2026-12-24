@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "0.3.2",
-  "notes": "• 차 옆에서 감지를 켜도 바로 감시를 시작해요\n• 월렛 알림에서 잠금 버튼이 사라져도 마지막 버튼으로 잠금을 요청해요\n• 거리 신호를 찾을 때 내 차로 보이는 신호를 추천해요\n• 이미 잠긴 차에는 다시 요청하지 않아요\n• 로그에 차 신호와 잠금 버튼 상태를 함께 남겨요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk",
-  "sha256": "34ea47a32763236f56b84b845d80ab76425f6d3b086669928aacc41fdff81e4c"
+  "versionCode": 6,
+  "versionName": "0.3.3",
+  "notes": "• 차로 돌아오면 1분을 기다리지 않고 바로 열어요\n• 차에 다가오는 것을 더 빨리 알아채요. 해제 버튼이 늦게 나오면 기다렸다가 열어요\n• 문을 닫고 차 옆에 서 있을 때 잠기는 일을 줄였어요\n• 앱 이름이 워크인아웃록으로 바뀌고 새 아이콘이 생겼어요\n• 앱 종료 버튼: 감지와 알림까지 모두 끄고 앱을 완전히 닫아요\n• 차 신호를 찾을 때 주소 대신 장치 이름과 종류, 거리를 보여 줘요\n• 폰이 잠들었다 깨거나 블루투스를 껐다 켜도 스스로 다시 이어져요\n• 홈 화면 위젯이 표시되지 않던 문제를 고쳤어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.3.apk",
+  "sha256": "4f7d3bd396ff6a9c5d0171c065153941d38246f2db5ed094e326f47e4c0ef219"
 }
