@@ -1,7 +1,7 @@
 {
-  "versionCode": 17,
-  "versionName": "0.3.14",
-  "notes": "• 앱 안정화",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.14.apk",
-  "sha256": "aa20be325a49d97cafe04779d97cf315f96082a93998a52a474508a4064e92a6"
+  "versionCode": 18,
+  "versionName": "0.3.15",
+  "notes": "• 내 차에서 차를 추가하고 삭제할 수 있어요\n• 홈 화면의 차는 내 차에서만 바꾸고, 고르면 홈에 바로 적용돼요\n• 팰리세이드는 차에 워크어웨이 락이 있어 목록에서 뺐어요\n• 패치 창은 앱을 열 때만 뜨고, 쓰는 중에는 업데이트 확인을 눌러야 떠요\n• 앱 종료 버튼이 빨간색이라 잘 보여요\n• 차에서 내린 뒤 앱이 업데이트되거나 다시 켜져도 이어서 지켜보고 잠가요\n• 멀리서 직접 연 문을 곧바로 다시 잠그지 않아요\n• 몇 걸음만 걷다 돌아왔을 때 문이 도로 열리지 않아요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.15.apk",
+  "sha256": "902e6307416116c818f002800811300ed4dd11f1c963694ee33f7a4e5048c182"
 }
