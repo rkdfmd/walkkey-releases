@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "0.3.6",
-  "notes": "• 폰이 가만히 있을 때는 차 검색을 줄여 배터리를 아껴요. 움직이면 바로 원래대로 찾아요\n• 차 옆에 오래 둔 폰을 계속 깨워 두지 않아요\n• 로그에 배터리를 얼마나 쓰는지 볼 수 있는 시간이 함께 들어가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.6.apk",
-  "sha256": "0db16617d78709ea608f8c9a6fcc33998235b931c1cd8f971358fde7ca38cf6d"
+  "versionCode": 10,
+  "versionName": "0.3.7",
+  "notes": "• 걸음을 알아채서 차에서 걸어 나가면 몇 초 더 빨리 잠가요\n• 차로 걸어오면 문 앞에 서기 전에 미리 잠금 해제를 요청해요\n• 걸어오다가 그냥 지나가면 다시 잠가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.7.apk",
+  "sha256": "65352283c8db9b57684603041f3d47e740f6632050d3366eff83c3ad6b23e007"
 }
