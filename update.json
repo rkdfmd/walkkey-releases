@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "0.3.11",
-  "notes": "• 월렛에 차가 두 대 이상이면 차마다 거리 신호와 잠금 지점을 따로 써요. 다른 차의 신호로 잠그거나 여는 일이 없어요\n• 거리 신호를 골라 둔 다른 차의 문을 열면 그 차로 저절로 바뀌어요\n• 방금 연 문을 몇 초 만에 다시 잠그던 문제를 고쳤어요\n• 감지가 꺼졌거나 블루투스가 꺼져도 차 색이 회색으로 바뀌지 않아요\n• 홈 화면을 새로 꾸몄어요. 해와 달, 산과 동네가 상태에 따라 바뀌어요\n• 마지막으로 잠기고 열린 시각이 홈에 보여요\n• 블루투스가 꺼져 있으면 홈에서 바로 켤 수 있어요\n• 업데이트할 때 내려받기, 파일 확인, 설치 중이 화면에 보이고, 끝나면 알림이 와요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.11.apk",
-  "sha256": "eaf6e825b110ba4ba2030ac22265c9e865651da04cfb4ec0b63ee7b813f5155c"
+  "versionCode": 15,
+  "versionName": "0.3.12",
+  "notes": "• 새 버전을 미리 받아 두어서, 패치하기를 누르면 설치 창이 바로 떠요\n• 업데이트 확인을 누르면 확인하는 화면이 바로 보여요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.12.apk",
+  "sha256": "aedfae4084b7f5d9a2b2bed7a696aede959e75d1bc1147ff2bf7083538be2285"
 }
