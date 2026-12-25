@@ -1,7 +1,7 @@
 {
-  "versionCode": 15,
-  "versionName": "0.3.12",
-  "notes": "• 새 버전을 미리 받아 두어서, 패치하기를 누르면 설치 창이 바로 떠요\n• 업데이트 확인을 누르면 확인하는 화면이 바로 보여요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.12.apk",
-  "sha256": "aedfae4084b7f5d9a2b2bed7a696aede959e75d1bc1147ff2bf7083538be2285"
+  "versionCode": 16,
+  "versionName": "0.3.13",
+  "notes": "• 앱을 열거나 쓰는 중에 새 버전이 나오면 패치할지 묻는 창이 저절로 떠요\n• 나중에를 누르면 같은 버전은 한 시간 동안 다시 묻지 않아요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.13.apk",
+  "sha256": "d80f9b516916df32da79283d75ff360e33ee9d15f4954466213ff5e55a50a5d7"
 }
