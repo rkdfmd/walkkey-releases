@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "0.3.9",
-  "notes": "• 스포티지 NQ5 페이스리프트와 투싼 NX4 페이스리프트를 추가했어요\n• 화면을 처음부터 새로 그렸어요. 차가 자물쇠 몸통이 되고, 문이 잠기면 고리가 내려와요\n• 고리 위의 점이 나예요. 차에 가까워질수록 오른쪽으로 움직여요\n• 하늘이 상태에 따라 노을, 밤, 낮으로 바뀌어요\n• 잠금 지점과 해제 지점을 길 위에서 끌어 옮길 수 있어요\n• 기록에서 중요한 일만 골라 볼 수 있어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.9.apk",
-  "sha256": "f036709a564f7bc8eff11fef1c219f4175262c54fd1e7d989edb6ea8daa8b2ab"
+  "versionCode": 13,
+  "versionName": "0.3.10",
+  "notes": "• 스포티지 사진을 새 사진으로 바꿨어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.10.apk",
+  "sha256": "7286fb3a263bd57593fcdbf6bf7123c957fa73a0890f77cc5ae99eedff353ce6"
 }
