@@ -19,5 +19,11 @@
 
 - 쏘렌토: 기아 제품 이미지입니다. 저작권은 기아에 있습니다.
 - 싼타페: [Elise240SX / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Hybrid_Preferred_in_White_Cream,_front_left,_2024-06-30.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 스포티지: [LuvsMG481 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_SX_front.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 투싼: [Alexander-93 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4,_SWB)_Facelift_IMG_2344.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-배경을 제거하고 크기를 바꿨으며, 싼타페는 번호판 글자와 스티커를 지웠습니다. 수정한 싼타페 사진도 같은 라이선스를 따릅니다.
+배경과 번호판 글자를 지우고 크기를 바꿨습니다. 싼타페는 스티커를 지웠고, 투싼은 차체를 붉게 칠했습니다. 수정한 세 사진도 같은 라이선스를 따릅니다.
+
+## 글꼴
+
+제목 글꼴은 [Do Hyeon](https://fonts.google.com/specimen/Do+Hyeon)(Copyright 2018 The Do Hyeon Project Authors, SIL Open Font License 1.1)에서 쓰는 글자만 남기고 이름을 바꾼 것입니다. 라이선스 전문은 앱 안에 들어 있습니다.
