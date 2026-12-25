@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "0.3.5",
-  "notes": "• 차에 타고 있을 때 '신호 없음' 대신 '탑승 중'으로 보여 주고, 신호 재기를 쉬는 이유를 알려 줘요\n• 차 신호를 고를 때, 세기를 재지 못한 기기에 엉뚱한 거리가 나오지 않아요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.5.apk",
-  "sha256": "b46657301ac4ab788991179803ca8ad87a5f86b68c842fff1e0e332d9c0aad22"
+  "versionCode": 9,
+  "versionName": "0.3.6",
+  "notes": "• 폰이 가만히 있을 때는 차 검색을 줄여 배터리를 아껴요. 움직이면 바로 원래대로 찾아요\n• 차 옆에 오래 둔 폰을 계속 깨워 두지 않아요\n• 로그에 배터리를 얼마나 쓰는지 볼 수 있는 시간이 함께 들어가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.6.apk",
+  "sha256": "0db16617d78709ea608f8c9a6fcc33998235b931c1cd8f971358fde7ca38cf6d"
 }
