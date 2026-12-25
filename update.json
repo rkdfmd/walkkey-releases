@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "0.3.7",
-  "notes": "• 걸음을 알아채서 차에서 걸어 나가면 몇 초 더 빨리 잠가요\n• 차로 걸어오면 문 앞에 서기 전에 미리 잠금 해제를 요청해요\n• 걸어오다가 그냥 지나가면 다시 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.7.apk",
-  "sha256": "65352283c8db9b57684603041f3d47e740f6632050d3366eff83c3ad6b23e007"
+  "versionCode": 11,
+  "versionName": "0.3.8",
+  "notes": "• 쏘렌토 사진을 새 이미지로 바꿨어요\n• 연습 모드를 없앴어요. 켠 기능은 바로 차에 요청을 보내요\n• 자동화 탭 이름을 설정으로 바꿨어요\n• 업데이트 내역을 새로 정리했어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.8.apk",
+  "sha256": "65f0811d135ea9e7738591352efecb097e0e115d9792e0ab3491aaa9a8826ea5"
 }
