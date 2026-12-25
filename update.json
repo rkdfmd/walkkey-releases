@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "0.3.4",
-  "notes": "• 홈 화면 그림이 쉬지 않고 돌던 것을 고쳐 렉과 배터리 사용을 줄였어요\n• 앱을 나가면 화면과 사진을 메모리에서 바로 비워요\n• 탭을 옮기고 스위치를 누를 때 더 빨리 반응해요\n• 차와 떨어져 있거나 운전 중일 때는 뒤에서 하는 일을 줄였어요\n• 앱 크기를 2.5MB에서 0.4MB로 줄였어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.4.apk",
-  "sha256": "ede84ecca5ff056c9226979a70dbeacce1124bbf4c376b331964ac2bcd39429f"
+  "versionCode": 8,
+  "versionName": "0.3.5",
+  "notes": "• 차에 타고 있을 때 '신호 없음' 대신 '탑승 중'으로 보여 주고, 신호 재기를 쉬는 이유를 알려 줘요\n• 차 신호를 고를 때, 세기를 재지 못한 기기에 엉뚱한 거리가 나오지 않아요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.5.apk",
+  "sha256": "b46657301ac4ab788991179803ca8ad87a5f86b68c842fff1e0e332d9c0aad22"
 }
