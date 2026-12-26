@@ -1,7 +1,7 @@
 {
-  "versionCode": 22,
-  "versionName": "0.3.19",
-  "notes": "• 멀리서 걸어오면 차 앞에 닿기 전에 더 일찍 열어요\n• 먼저 열었는데 차를 지나쳐 가면 더 빨리 다시 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.19.apk",
-  "sha256": "8f2ee8d4bcdd21c48231abaf2fa422a539c92b418ba8e57c3bba32fa5e93b7fb"
+  "versionCode": 23,
+  "versionName": "0.3.20",
+  "notes": "• 차를 한 번 지나쳤어도 다음에 돌아올 때 늦지 않게 열어요\n• 차 가까운 집에서 문이 저절로 열리는 일을 크게 줄였어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.20.apk",
+  "sha256": "2c119e317a819a3e309f0f556f5584148edb4580cf03b2a0b26c985556233058"
 }
