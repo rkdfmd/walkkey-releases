@@ -1,7 +1,7 @@
 {
-  "versionCode": 24,
-  "versionName": "0.3.21",
-  "notes": "• 신호가 천천히 차오르는 차도 걸어오는 동안 더 일찍 열어요\n• 차 근처에 있다가 걸어올 때 거리 신호를 더 빨리 재요\n• 먼저 열었는데 지나쳐 가면 더 빨리 다시 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.21.apk",
-  "sha256": "e562bda40f93ead52452561bcc5c9c8831bf737b3ca1f59a1a791f858baf2152"
+  "versionCode": 25,
+  "versionName": "0.3.22",
+  "notes": "• 내려서 잠근 뒤 걸어가는 중에 문이 다시 열리던 문제를 고쳤어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.22.apk",
+  "sha256": "7cecf18362bdcee5aef856dc104f7b70bab6cd2f294dbaaae9de432f7c84687b"
 }
