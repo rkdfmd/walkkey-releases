@@ -1,7 +1,7 @@
 {
-  "versionCode": 20,
-  "versionName": "0.3.17",
-  "notes": "• 차로 걸어가며 앱을 켜도 문을 열어 줘요\n• 차 둘레에서 짐을 꺼내는 동안 문이 잠기는 일이 크게 줄었어요\n• 폰을 가방이나 뒷주머니에 넣어 신호가 약한 날에도 알맞게 잠그고 열어요\n• 앱을 꺼 둔 사이 직접 연 문도 떠날 때 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.17.apk",
-  "sha256": "e8427988684d9faa8474df18b5d3c51a30b06fd4eb1afcf1e756ccf3d89259f4"
+  "versionCode": 21,
+  "versionName": "0.3.18",
+  "notes": "• 걸어가는 중에 차 블루투스가 늦게 끊겨도 문을 잠가요\n• 차 곁에서 짐을 꺼내는 동안 문이 잠기는 일을 더 줄였어요\n• 폰을 가방에 넣고 차 앞에 와도 더 빨리, 더 잘 열려요\n• 두고 온 것이 있어 금방 돌아왔을 때 문이 잠겨 있던 문제를 줄였어요\n• 문이 열린 차 곁에서 앱을 켜고 떠나도 잠가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.18.apk",
+  "sha256": "5c71e4c1b4db8d1907fcd5bad026a84ed1929a14de1536601c6623fba354a646"
 }
