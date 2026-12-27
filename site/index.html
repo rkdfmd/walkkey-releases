@@ -44,11 +44,12 @@ nav a{flex:none;color:var(--cream);text-decoration:none;font-size:15px;font-weig
 nav a:hover{background:var(--raised)}
 
 #safe{background:#3a1d33}
-#safe::before,#how::before{display:none}
+#need::before,#safe::before,#how::before{display:none}
 #safe h2{color:var(--coral)}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin:28px 0 0;padding:0;list-style:none}
 .rules b{display:block;font-size:18px}
 .rules span{color:#e2d3df}
+#need .rules{grid-template-columns:repeat(3,1fr)}#need .rules span{color:var(--haze)}
 
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:0;list-style:none;border-top:6px solid var(--cream)}
 .flow li{padding:18px 18px 8px;border-left:6px solid var(--cream);background:linear-gradient(#5b6cdb33,transparent)}
@@ -100,7 +101,7 @@ footer p+p{margin-top:10px}footer a{color:var(--haze)}
  .hero .w,.two{grid-template-columns:1fr}
  .two>.phone{position:static;order:-1}.two>.tagged{position:relative;top:0}
  .hero .phone{max-width:240px}
- .rules{grid-template-columns:1fr}
+ .rules,#need .rules{grid-template-columns:1fr}
  .flow{grid-template-columns:1fr 1fr;row-gap:20px}.flow li:nth-child(2){border-right:6px solid var(--cream)}.flow li:nth-child(n+3){border-top:6px solid var(--cream)}
 }
 @media(max-width:560px){
@@ -116,14 +117,25 @@ footer p+p{margin-top:10px}footer a{color:var(--haze)}
   <h1>걸어가면 잠그고<br>돌아오면 열어요</h1>
   <p class="big">삼성월렛 디지털 키 알림의 버튼을 대신 눌러 주는 갤럭시 앱이에요. 폰을 꺼내지 않고 차에서 내려 걸어가면 돼요.</p>
   <div class="btns"><a class="btn" id="apk" href="https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk">앱 내려받기</a><a class="btn sub" href="#install">설치 방법 보기</a></div>
-  <p class="ver" id="ver">안드로이드 12 이상 갤럭시 · 삼성월렛에 등록한 차 키 필요</p>
+  <p class="ver" id="ver">갤럭시 폰, 디지털 키 2가 있는 차, 삼성월렛이 필요해요. <a href="#need">자세히 보기</a></p>
  </div>
  <img class="phone" src="home.webp" width="720" height="1560" alt="홈 화면. 문이 잠겼다는 상태와 마지막 잠금, 마지막 열림 시각이 보인다">
 </div></header>
 
-<nav aria-label="목차"><div class="w"><a href="#safe">꼭 읽기</a><a href="#how">작동 순서</a><a href="#install">설치</a><a href="#setup">처음 준비</a><a href="#start">켜는 순서</a><a href="#distance">거리 맞추기</a><a href="#daily">평소 사용</a><a href="#faq">문제 해결</a></div></nav>
+<nav aria-label="목차"><div class="w"><a href="#need">필요한 것</a><a href="#safe">꼭 읽기</a><a href="#how">작동 순서</a><a href="#install">설치</a><a href="#setup">처음 준비</a><a href="#start">켜는 순서</a><a href="#distance">거리 맞추기</a><a href="#daily">평소 사용</a><a href="#faq">문제 해결</a></div></nav>
 
 <main>
+<section id="need"><div class="w">
+ <h2>세 가지가 있어야 해요</h2>
+ <p class="lead">하나라도 없으면 앱이 문을 잠그거나 열 수 없어요. 설치하기 전에 확인하세요.</p>
+ <ul class="rules">
+  <li><b>갤럭시 폰</b><span>안드로이드 12 이상이면서, 차의 디지털 키 2를 지원하는 기종이어야 해요. 아이폰에서는 쓸 수 없어요.</span></li>
+  <li><b>디지털 키 2가 있는 차</b><span>차를 살 때 고르는 옵션인 경우가 많아요. 손잡이에 폰을 대서 여는 ‘디지털 키 2 터치’는 떨어져서 잠그고 여는 기능이 없어 쓸 수 없어요.</span></li>
+  <li><b>삼성월렛에 등록한 차 키</b><span>자동차 회사 앱에서 디지털 키를 만들고 삼성월렛에 넣어 두세요.</span></li>
+ </ul>
+ <p class="note"><strong>가장 쉬운 확인 방법</strong> 폰을 들고 차 옆에 서세요. 삼성월렛 차량 알림에 문을 잠그는 버튼이 보이면 쓸 수 있어요.</p>
+</div></section>
+
 <section id="safe"><div class="w">
  <h2>잠겼는지는 직접 확인해 주세요</h2>
  <p class="lead" style="margin-bottom:0;color:#e2d3df">앱은 월렛에 잠가 달라고 요청하고 월렛의 답을 읽을 뿐이에요. 실제로 잠겼는지까지는 보장하지 못해요.</p>
