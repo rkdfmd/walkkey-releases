@@ -1,7 +1,7 @@
 {
-  "versionCode": 26,
-  "versionName": "0.3.23",
-  "notes": "• 직접 잠근 문은 차에서 정말 멀어질 때까지 저절로 열지 않아요\n• 신호가 꾸준히 세지면 문 앞에 닿기 전에 더 일찍 열어요\n• 내리면서 직접 잠갔을 때 뜨던 잘못된 경고를 없앴어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.23.apk",
-  "sha256": "d648208f77ee54a5ac48d8cf689c5e21dc529df23c07dbe804e471dabe71da65"
+  "versionCode": 27,
+  "versionName": "0.3.24",
+  "notes": "• 이미 걸어가는 중에 차 블루투스가 끊기면 더 빨리 잠가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.24.apk",
+  "sha256": "1993af750f0f7f4c04b877ca95a6ea85b3d5a2cd8ee52198fd8b76d003747539"
 }
