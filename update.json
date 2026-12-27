@@ -1,7 +1,7 @@
 {
-  "versionCode": 32,
-  "versionName": "0.3.29",
-  "notes": "• 걸어올 때 조금 더 일찍 열어요. 폰이 걸음 하나를 놓쳐도 늦어지지 않아요\n• 잠근 지 얼마 안 돼 되돌아올 때도 더 일찍 열어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.29.apk",
-  "sha256": "1a97962c4281398d1da832b9cbfcc44664fa4efd6f6981a5eb27c7ee87a3446e"
+  "versionCode": 33,
+  "versionName": "0.3.30",
+  "notes": "• 새 버전이 있으면 앱을 열 때 바뀐 내용을 보여 주고 바로 패치할 수 있어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.30.apk",
+  "sha256": "3aea82f5bf6fdbd53bbfc0619c3bd1727057f511c81d31d6c2ae09f6c58e8f9a"
 }
