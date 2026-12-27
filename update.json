@@ -1,7 +1,7 @@
 {
-  "versionCode": 28,
-  "versionName": "0.3.25",
-  "notes": "• 빠른 잠금을 켜면 내려서 3m쯤 걸었을 때 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.25.apk",
-  "sha256": "aa6204f03496550de1c732b117e6fd4dc56b2d84d35cc7b6e5b12094cffb2d18"
+  "versionCode": 29,
+  "versionName": "0.3.26",
+  "notes": "• 빠른 잠금으로 잠근 뒤 걸어가는 동안 다시 열리지 않게 했어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.26.apk",
+  "sha256": "63de7e14926f6b8527afe8e88381ddaddf42ee28e8823e0e7e41609d5abb46ae"
 }
