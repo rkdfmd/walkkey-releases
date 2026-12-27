@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "0.3.26",
-  "notes": "• 빠른 잠금으로 잠근 뒤 걸어가는 동안 다시 열리지 않게 했어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.26.apk",
-  "sha256": "63de7e14926f6b8527afe8e88381ddaddf42ee28e8823e0e7e41609d5abb46ae"
+  "versionCode": 30,
+  "versionName": "0.3.27",
+  "notes": "• 차에서 떠날 때 신호가 끊기거나 흔들려도 잠근 문이 다시 열리는 일을 줄였어요\n• 자동 잠금이나 해제를 끄면 대기 중인 재시도도 멈춰요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.27.apk",
+  "sha256": "ca435e1acf29edcc6e338f3d6b3dcb15502039f5f8e4dc67947a64fdf234eef6"
 }
