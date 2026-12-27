@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "0.3.24",
-  "notes": "• 이미 걸어가는 중에 차 블루투스가 끊기면 더 빨리 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.24.apk",
-  "sha256": "1993af750f0f7f4c04b877ca95a6ea85b3d5a2cd8ee52198fd8b76d003747539"
+  "versionCode": 28,
+  "versionName": "0.3.25",
+  "notes": "• 빠른 잠금을 켜면 내려서 3m쯤 걸었을 때 잠가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.25.apk",
+  "sha256": "aa6204f03496550de1c732b117e6fd4dc56b2d84d35cc7b6e5b12094cffb2d18"
 }
