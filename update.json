@@ -1,7 +1,7 @@
 {
-  "versionCode": 31,
-  "versionName": "0.3.28",
-  "notes": "• 차와 통신이 안정적일 때 중복 검색을 줄이고, 멀리 떨어진 뒤에는 폰을 더 일찍 재워요\n• 업데이트 파일은 패치하기를 눌러야 받아요. 앱을 다시 열 때도 불필요한 조회를 줄였어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.28.apk",
-  "sha256": "6d89c7f17acf7cfd77850f976aa79f5b8669506cefa7fec3ca4093414d190ef0"
+  "versionCode": 32,
+  "versionName": "0.3.29",
+  "notes": "• 걸어올 때 조금 더 일찍 열어요. 폰이 걸음 하나를 놓쳐도 늦어지지 않아요\n• 잠근 지 얼마 안 돼 되돌아올 때도 더 일찍 열어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.29.apk",
+  "sha256": "1a97962c4281398d1da832b9cbfcc44664fa4efd6f6981a5eb27c7ee87a3446e"
 }
