@@ -1,7 +1,7 @@
 {
-  "versionCode": 34,
-  "versionName": "0.3.31",
-  "notes": "• 월렛이 문을 열지 못했다고 알리면 기다리지 않고 바로 한 번 더 열어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.31.apk",
-  "sha256": "eafcd5410dcbf6b7368766ef235469ab56d4e6ca39ce04df12052b700393e0ed"
+  "versionCode": 35,
+  "versionName": "0.3.32",
+  "notes": "• 걸어오는 동안 신호가 조금 흔들려도 해제가 늦어지지 않게 했어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.32.apk",
+  "sha256": "767bf0e6b85edf7d3aa6f3165dfdf08c1a4f75355781cc18694960944d1a6110"
 }
