@@ -1,7 +1,7 @@
 {
-  "versionCode": 35,
-  "versionName": "0.3.32",
-  "notes": "• 걸어오는 동안 신호가 조금 흔들려도 해제가 늦어지지 않게 했어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.32.apk",
-  "sha256": "767bf0e6b85edf7d3aa6f3165dfdf08c1a4f75355781cc18694960944d1a6110"
+  "versionCode": 36,
+  "versionName": "0.3.33",
+  "notes": "• 내려서 걸어갈 때 더 빨리 잠가요. 차 블루투스가 끊기기를 기다리지 않고 문이 열릴 때부터 지켜봐요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.33.apk",
+  "sha256": "7acf99a5678ebb094ef295171af3155b1fad8dfa0207220cdee61fe2ebf584e3"
 }
