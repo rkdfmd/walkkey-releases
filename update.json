@@ -1,7 +1,7 @@
 {
-  "versionCode": 36,
-  "versionName": "0.3.33",
-  "notes": "• 내려서 걸어갈 때 더 빨리 잠가요. 차 블루투스가 끊기기를 기다리지 않고 문이 열릴 때부터 지켜봐요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.33.apk",
-  "sha256": "7acf99a5678ebb094ef295171af3155b1fad8dfa0207220cdee61fe2ebf584e3"
+  "versionCode": 37,
+  "versionName": "0.3.34",
+  "notes": "• 차에 타기 전이나 걷기를 멈춘 지 오래된 걸음으로 문을 잠그지 않도록 했어요\n• 차량 블루투스 연결 알림이 겹쳐도 하차 감시와 잠금 확인을 이어가요\n• 차 안에서 신호가 약해도 걷지 않으면 3분 뒤 감지를 쉬어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.34.apk",
+  "sha256": "cde9011842273fcff220a2430f669e2def9f6c1b299b5fe40082a31971ceef04"
 }
