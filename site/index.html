@@ -164,6 +164,31 @@ details p{color:#d6d1e8;padding:0 24px 24px}
 footer{background:#0f0e20;color:var(--haze);font-size:14.5px;padding-block:40px 52px}
 footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream)}footer p+p{margin-top:10px}footer a{color:var(--haze)}
 
+/* 그림 */
+.hero svg.cl{position:absolute;inset:0;width:100%;height:60%;z-index:-1;fill:#fff;opacity:.16;pointer-events:none}.cl g{animation:dr 50s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(90px)}}
+.night circle:nth-child(3n){animation:tw 4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
+.stage::after{content:"";position:absolute;left:4%;right:2%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#0b0a19cc,transparent);z-index:-1}
+.t3 li{padding:0 0 28px;overflow:hidden}.t3 li>h3,.t3 li>p{margin-inline:26px}.t3 h3{margin-top:24px}
+.art{display:block;width:100%;aspect-ratio:340/210}.indigo .art{background:#3b49ad}.apricot .art{background:#ffa84c}.lilac .art{background:#dccbf5}
+.wink{display:block;width:100%;max-width:400px;margin-top:36px}#suv .lm{animation:wk 3.6s infinite}@keyframes wk{0%,8%,16%,100%{opacity:1}4%,12%{opacity:.12}}
+.ft{position:absolute;top:0;left:80px;right:-24px;height:112px;display:flex;align-items:center;justify-content:space-evenly;color:#fff4e4}
+.street .ft .i{position:static;width:26px;height:26px;margin:0;padding:0;background:none;color:inherit;transform:rotate(90deg);opacity:.8}.street .ft .i:nth-child(2){margin-top:16px}
+.street::before{background:linear-gradient(#fff4e4,#fff4e4) 0 0/100% 4px no-repeat,linear-gradient(#fff4e4,#fff4e4) 0 100%/100% 4px no-repeat,#0d0c1d}
+#real{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#29307f,#8d4a90 42%,#f2805f 78%)}.land{position:absolute;inset:auto 0 0;width:100%;height:72%;z-index:-1}
+#real .phone{box-shadow:0 0 0 1px #5a568a,0 24px 40px #2a163077}
+.tickets li{padding-top:128px;-webkit-mask:radial-gradient(circle 13px at 0 104px,transparent 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,transparent 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 104px,transparent 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,transparent 96%,#000) 100% 0/51% 100% no-repeat}
+.hd{position:absolute;inset:0 0 auto;height:104px;padding:24px 22px;background:var(--indigo);border-bottom:3px dashed #fff}.tickets .hd .i{width:56px;height:56px;color:var(--cream);margin:0}
+.tickets li:nth-child(2) .hd{background:var(--apricot)}.tickets li:nth-child(3) .hd{background:var(--coral)}.tickets li:nth-child(4) .hd{background:var(--ink)}
+.tickets li:nth-child(2) .hd .i,.tickets li:nth-child(3) .hd .i{color:var(--ink)}
+.tickets li::before{z-index:1;top:22px;color:#fff;opacity:.85}
+.gate{padding:92px 26px 0;border-radius:999px 999px 36px 36px;background:linear-gradient(#6d80ff,#a86aa8 60%,#ff9a6b);box-shadow:inset 0 0 0 12px var(--cream);overflow:hidden}
+.gate .phone{border-bottom:0;border-radius:34px 34px 0 0;max-width:260px;box-shadow:0 0 0 1px #5a568a,0 14px 30px #2a163088}
+.two:has(.gate){grid-template-columns:minmax(0,1fr) 340px}
+#log .gate{background:linear-gradient(#29307f,#5a4a9c)}
+.t4 .i{width:76px;height:76px;padding:19px;border-radius:50%;background:var(--ink);color:var(--lilac);stroke-width:2}.t4 li:nth-child(2) .i{color:var(--apricot)}.t4 li:nth-child(3) .i{color:var(--coral)}.t4 li:nth-child(4) .i{color:#c9d0ff}
+footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gradient(#0f1440,#29307f 60%,#4a4aa0 85%,#2d2650 85%,#0f0e20);margin-bottom:36px;isolation:isolate}
+.sc{position:absolute;inset:0 0 15%;width:100%;height:85%;z-index:-1}.end .w{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;padding-top:72px;padding-bottom:22px}.end img{width:min(56%,520px);margin:60px 0 0 auto}
+
 @media(max-width:1020px){.tickets,.t4{grid-template-columns:1fr 1fr}
  #real .w{grid-template-columns:minmax(0,250px) 80px minmax(0,250px);justify-content:center}#real .txt{grid-column:1/-1;margin-bottom:24px}}
 @media(max-width:860px){
@@ -171,29 +196,42 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
  .hero .brand{margin-bottom:18px}.stage{max-width:430px;margin-top:22px}.ground{height:auto;top:var(--g,560px);background:linear-gradient(#2d2650,#1b1938 90px,#15142a)}.city{bottom:auto;height:260px;top:calc(var(--g,560px) - 258px)}
  .walk{padding-top:18px}.big{margin-top:26px}.intro{text-shadow:none}.btn.sub{background:var(--raised)}
  .t3,.split,.two,#setup .two,.fix,.qa{grid-template-columns:minmax(0,1fr)}.split{gap:0}
- .t3 li{padding-left:104px;position:relative}.t3 .i{position:absolute;left:24px;top:26px;width:58px;height:58px;margin:0}
+ .t3 li{max-width:520px;width:100%;margin-inline:auto}.wink{max-width:300px;margin:0 auto 40px}.two:has(.gate){grid-template-columns:minmax(0,1fr)}.gate{max-width:340px;width:100%;margin-inline:auto}
+ .street .ft{display:none}.street::before{background:linear-gradient(90deg,#fff4e4 4px,transparent 4px calc(100% - 4px),#fff4e4 0),#0d0c1d}
  aside{position:static}#start aside,#distance aside{order:-1}
- .street::before{inset:0 auto 0 20px;width:76px;height:auto;border-radius:38px;background:repeating-linear-gradient(#fff4e4 0 26px,transparent 26px 50px) 50% 0/4px 100% no-repeat,#0d0c1d}
+ .street::before{inset:0 auto 0 20px;width:76px;height:auto}
  .street ol{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:18px}.street li{padding-left:96px;min-height:64px}.street .i{position:absolute;left:8px;top:0;width:60px;height:60px;margin:0;padding:13px}
  .news{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
- .tickets,.t4{grid-template-columns:minmax(0,1fr)}.t4 li{padding-left:92px;position:relative}.t4 .i{position:absolute;left:22px;top:22px;width:48px;height:48px;margin:0}
+ .tickets,.t4{grid-template-columns:minmax(0,1fr)}.t4 li{padding-left:98px;position:relative}.t4 .i{position:absolute;left:20px;top:22px;width:60px;height:60px;padding:15px;margin:0}.end .w{padding-top:44px}.end .moon{display:none}.end img{width:86%;margin:36px auto 0}
  #real .w{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px}#real .phone{border-width:4px;border-radius:22px}.gap .i{width:22px;height:22px}.gap .i:nth-of-type(even){margin-left:8px}.gap b{font-size:18px}
  .p1{margin-bottom:36px}.p2{margin-top:36px}figcaption b{font-size:17px}figcaption{font-size:15px}
- .tickets .i{margin-bottom:16px}.stairs li{padding:20px 20px 22px 68px}.stairs li::before{left:20px}.btn{width:100%}.moon{top:24px}
+ .stairs li{padding:20px 20px 22px 68px}.stairs li::before{left:20px}.btn{width:100%}.moon{top:24px}
  #setup aside{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(min-width:640px) and (max-width:860px){.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.t3 li>h3,.t3 li>p{margin-inline:18px}.t3 h3{font-size:22px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5.2A2 2 0 0 1 7.900 5.500h8.200A2 2 0 0 1 18 6.800L20 12v4.500zM4 12h16M6 16.500v2M18 16.500v2M7.500 14.300h1M15.500 14.300h1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.500h14.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.500a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2H17v3M20.500 11.500H16a2 2 0 0 0 0 4h4.500"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v9.500h12V10M10 19.500V14h4v5.500"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M3.500 10.500l6 1M20.500 10.500l-6 1M12 14.500V21"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500V6.500l5-3h7v17zM6 11.500h12M14 14.500h2"/></symbol><symbol id="i-foot" viewBox="0 0 24 24"><ellipse cx="8" cy="8" rx="2.700" ry="4"/><path d="M6.500 15h3v1.500a1.500 1.500 0 0 1-3 0z"/><ellipse cx="16" cy="11" rx="2.700" ry="4"/><path d="M14.500 18h3v1.500a1.500 1.500 0 0 1-3 0z"/></symbol><symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.500 13V5.500a1.750 1.750 0 0 1 3.500 0V11l4.500 1.200a2 2 0 0 1 1.500 2.200l-.700 4.100a2.500 2.500 0 0 1-2.500 2h-4a3 3 0 0 1-2.300-1.100L6 15.500a1.700 1.700 0 0 1 2.500-2.200z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 7.800-1.200M12 14.500v2"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.500v8M7 6.500a8 8 0 1 0 10 0"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M13 4.500H6v15h7M10.500 12H20M16.500 8.500 20 12l-3.500 3.500"/></symbol><symbol id="i-tiles" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.700-3.200 8-7.500 9.500-4.300-1.500-7.500-4.800-7.500-9.500V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.500v7M8.500 12h7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.700-3.200 8-7.500 9.500-4.300-1.500-7.500-4.800-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5.2A2 2 0 0 1 7.900 5.500h8.200A2 2 0 0 1 18 6.800L20 12v4.500zM4 12h16M6 16.500v2M18 16.500v2M7.500 14.300h1M15.500 14.300h1"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.500h14.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.500a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2H17v3M20.500 11.500H16a2 2 0 0 0 0 4h4.500"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v9.500h12V10M10 19.500V14h4v5.500"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M3.500 10.500l6 1M20.500 10.500l-6 1M12 14.500V21"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500V6.500l5-3h7v17zM6 11.500h12M14 14.500h2"/></symbol><symbol id="i-foot" viewBox="0 0 24 24"><ellipse cx="8" cy="8" rx="2.700" ry="4"/><path d="M6.500 15h3v1.500a1.500 1.500 0 0 1-3 0z"/><ellipse cx="16" cy="11" rx="2.700" ry="4"/><path d="M14.500 18h3v1.500a1.500 1.500 0 0 1-3 0z"/></symbol><symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.500 13V5.500a1.750 1.750 0 0 1 3.500 0V11l4.500 1.200a2 2 0 0 1 1.500 2.200l-.700 4.100a2.500 2.500 0 0 1-2.500 2h-4a3 3 0 0 1-2.300-1.100L6 15.500a1.700 1.700 0 0 1 2.500-2.200z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 7.800-1.200M12 14.500v2"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.500v8M7 6.500a8 8 0 1 0 10 0"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M13 4.500H6v15h7M10.500 12H20M16.500 8.500 20 12l-3.500 3.500"/></symbol><symbol id="i-tiles" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.700-3.200 8-7.500 9.500-4.300-1.500-7.500-4.800-7.500-9.500V6z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.500v7M8.500 12h7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.700-3.200 8-7.500 9.500-4.300-1.500-7.500-4.800-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="suv" viewBox="0 0 400 300">
+<ellipse cx="200" cy="284" rx="188" ry="12" fill="#1a0c22" opacity=".28"/>
+<path d="M62 210h58v66q0 10-10 10H72q-10 0-10-10zM280 210h58v66q0 10-10 10h-38q-10 0-10-10z" fill="#17131f"/>
+<path d="M104 26Q200 8 296 26q12 3 18 16l34 74H52l34-74q6-13 18-16z" fill="var(--b)"/><path d="M104 26Q200 8 296 26l6 8H98z" fill="var(--h)"/>
+<path d="M112 44q88-12 176 0 6 1 9 8l24 58H79l24-58q3-7 9-8z" fill="#2b2c55"/><path d="M112 44q46-7 92-7l-52 73H79l24-58q3-7 9-8z" fill="#5a62a8"/>
+<path d="M48 88h-26q-12 0-12 12v12q0 10 10 10h34zM352 88h26q12 0 12 12v12q0 10-10 10h-34z" fill="var(--b)"/>
+<path d="M52 114Q200 96 348 114q22 6 26 34l4 78q0 22-22 24H44q-22-2-22-24l4-78q4-28 26-34z" fill="var(--b)"/><path d="M52 114Q200 96 348 114q14 4 20 18Q200 108 32 132q6-14 20-18z" fill="var(--h)"/>
+<path d="M22 214h356l0 12q0 22-22 24H44q-22-2-22-24z" fill="#17131f" opacity=".55"/>
+<rect x="104" y="146" width="192" height="50" rx="14" fill="#17131f"/><path d="M116 159h168M116 171h168M116 183h168" stroke="#5b5670" stroke-width="4" stroke-dasharray="15 6"/>
+<g class="lm"><path d="M40 146h52l-8 14H56v44H40q-6 0-6-8l1-42q0-8 5-8zM360 146h-52l8 14h28v44h16q6 0 6-8l-1-42q0-8-5-8z" fill="#fff6dc"/></g>
+<rect x="154" y="208" width="92" height="24" rx="5" fill="#fff4e4"/><path d="M168 220h64" stroke="#2a1630" stroke-width="5" stroke-dasharray="10 5"/><path d="M96 262h208" stroke="#17131f" stroke-width="14" stroke-linecap="round"/></symbol></svg>
 <header class="hero" id="top">
  <div class="sky dusk"></div><div class="sky night"><svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff4e4"><circle cx="663" cy="87" r="1.3"/><circle cx="1333" cy="34" r="1"/><circle cx="1097" cy="58" r="1.3"/><circle cx="1193" cy="39" r="2"/><circle cx="439" cy="29" r="1"/><circle cx="888" cy="224" r="1"/><circle cx="492" cy="56" r="2"/><circle cx="869" cy="40" r="2"/><circle cx="253" cy="124" r="2"/><circle cx="1284" cy="308" r="1"/><circle cx="1181" cy="309" r="1.3"/><circle cx="101" cy="123" r="1"/><circle cx="1140" cy="78" r="1.3"/><circle cx="858" cy="83" r="2"/><circle cx="241" cy="302" r="1.3"/><circle cx="1147" cy="102" r="1"/><circle cx="1191" cy="302" r="2"/><circle cx="384" cy="200" r="1"/><circle cx="1121" cy="42" r="2"/><circle cx="122" cy="326" r="1"/><circle cx="1016" cy="282" r="1.3"/><circle cx="643" cy="248" r="2"/><circle cx="928" cy="195" r="1.3"/><circle cx="508" cy="102" r="2"/><circle cx="499" cy="51" r="2"/><circle cx="614" cy="278" r="1.3"/><circle cx="703" cy="239" r="1.3"/><circle cx="1247" cy="47" r="1"/><circle cx="1048" cy="224" r="1"/><circle cx="700" cy="87" r="1.3"/><circle cx="863" cy="30" r="2"/><circle cx="158" cy="295" r="2"/><circle cx="642" cy="184" r="2"/><circle cx="717" cy="314" r="1.3"/><circle cx="1187" cy="243" r="1"/><circle cx="191" cy="148" r="1.3"/><circle cx="1427" cy="43" r="1"/><circle cx="1436" cy="168" r="2"/><circle cx="1183" cy="238" r="1.3"/><circle cx="790" cy="187" r="1"/><circle cx="945" cy="191" r="1"/><circle cx="1251" cy="69" r="1.3"/><circle cx="120" cy="121" r="1.3"/><circle cx="264" cy="136" r="1.3"/><circle cx="800" cy="264" r="1"/><circle cx="340" cy="239" r="1.3"/></g></svg><i class="moon"></i></div>
  <svg class="city" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 400V300L180 210 330 290 520 180 760 300 940 220 1130 300 1290 200 1440 280V400z" class="hill"/><path d="M0 400v-47h81v47zM141 400v-73h68v73zM269 400v-41h83v41zM366 400v-74h54v74zM480 400v-65h89v65zM583 400v-33h84v33zM667 400v-43h50v43zM731 400v-68h68v68zM799 400v-36h55v36zM914 400v-40h90v40zM1004 400v-49h79v49zM1097 400v-52h56v52zM1167 400v-44h86v44zM1253 400v-77h71v77zM1338 400v-76h74v76zM1412 400v-71h76v71z" class="bl"/><path d="M66 367h6v9h-6zM189 341h6v9h-6zM153 363h6v9h-6zM171 363h6v9h-6zM189 363h6v9h-6zM281 373h6v9h-6zM299 373h6v9h-6zM528 349h6v9h-6zM492 371h6v9h-6zM510 371h6v9h-6zM528 371h6v9h-6zM546 371h6v9h-6zM595 381h6v9h-6zM697 371h6v9h-6zM761 346h6v9h-6zM944 374h6v9h-6zM1070 365h6v9h-6zM1233 370h6v9h-6zM1283 337h6v9h-6zM1283 381h6v9h-6zM1350 360h6v9h-6zM1368 360h6v9h-6zM1386 360h6v9h-6zM1350 382h6v9h-6zM1424 365h6v9h-6z" class="wn"/></svg>
  <div class="ground"></div>
  <div class="w">
   <div class="top"><div class="brand sign"><img src="icon.png" alt="" width="44" height="44">워크인아웃록</div><h1>걸어가면 잠그고<br>돌아오면 열어요</h1></div>
+  <svg class="cl" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g><g transform="translate(560 90) scale(0.9)"><rect width="190" height="26" rx="13"/><rect x="46" y="-22" width="120" height="30" rx="15"/><rect x="-54" y="20" width="150" height="20" rx="10"/></g><g transform="translate(1180 190) scale(0.7)"><rect width="190" height="26" rx="13"/><rect x="46" y="-22" width="120" height="30" rx="15"/><rect x="-54" y="20" width="150" height="20" rx="10"/></g><g transform="translate(860 40) scale(0.6)"><rect width="190" height="26" rx="13"/><rect x="46" y="-22" width="120" height="30" rx="15"/><rect x="-54" y="20" width="150" height="20" rx="10"/></g></g></svg>
   <div class="stage">
    <svg class="arch" viewBox="0 0 400 430" aria-hidden="true"><path class="a1" d="M40 340V200a160 160 0 0 1 320 0V340"/><path class="a2" d="M40 340V200a160 160 0 0 1 320 0V340"/><path class="a3" id="arc" pathLength="100" d="M40 340V200a160 160 0 0 1 320 0V340"/><g id="me"><circle r="21"/><svg x="-13" y="-13" width="26" height="26"><use href="#i-foot"/></svg></g></svg>
    <p class="say" id="say"><b class="sign" id="s1">차 앞이에요</b><span id="s2">왼쪽으로 걸어가 보세요</span></p>
@@ -215,16 +253,16 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
  <h2>세 가지가 있어야 해요</h2>
  <p class="lead">하나라도 없으면 앱이 문을 잠그거나 열 수 없어요. 설치하기 전에 확인하세요.</p>
  <ul class="tiles t3">
-  <li class="indigo"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><h3>갤럭시 폰</h3><p>안드로이드 12 이상이면서, 차의 디지털 키 2를 지원하는 기종이어야 해요. 아이폰에서는 쓸 수 없어요.</p></li>
-  <li class="apricot"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><h3>디지털 키 2가 있는 차</h3><p>차를 살 때 고르는 옵션인 경우가 많아요. 손잡이에 폰을 대서 여는 ‘디지털 키 2 터치’는 떨어져서 잠그고 여는 기능이 없어 쓸 수 없어요.</p></li>
-  <li class="lilac"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg><h3>삼성월렛에 등록한 차 키</h3><p>자동차 회사 앱에서 디지털 키를 만들고 삼성월렛에 넣어 두세요.</p></li>
+  <li class="indigo"><svg class="art" viewBox="0 0 340 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="262" cy="64" r="96" fill="#5f70e0"/><g transform="rotate(-8 150 200)"><rect x="82" y="22" width="158" height="300" rx="28" fill="#0f0e20"/><rect x="90" y="30" width="142" height="300" rx="21" fill="#29307f"/><path d="M122 170v-60a39 39 0 0 1 78 0v60" fill="none" stroke="#fff4e4" stroke-width="13"/><path d="M122 170v-60a39 39 0 0 1 58-33" fill="none" stroke="#ffb05c" stroke-width="6"/><circle cx="161" cy="43" r="4" fill="#0f0e20"/></g><g transform="translate(118 112)"><rect width="204" height="78" rx="20" fill="#1a1a4d" opacity=".4" y="7"/><rect width="204" height="78" rx="20" fill="#fff4e4"/><rect x="14" y="13" width="25" height="25" rx="8" fill="#4a5bcb"/><path d="M50 21h74M50 32h48" stroke="#b9aed0" stroke-width="6" stroke-linecap="round"/><rect x="14" y="47" width="84" height="22" rx="11" fill="#ffb05c"/><rect x="106" y="47" width="84" height="22" rx="11" fill="#e7dcf8"/><path d="M50 57h12v7H50zM52.500 57v-2.500a3.500 3.500 0 0 1 7 0V57M142 57h12v7h-12zM144.500 57v-2.500a3.500 3.500 0 0 1 6.500-1.800" fill="none" stroke="#2a1630" stroke-width="2.200"/></g></svg><h3>갤럭시 폰</h3><p>안드로이드 12 이상이면서, 차의 디지털 키 2를 지원하는 기종이어야 해요. 아이폰에서는 쓸 수 없어요.</p></li>
+  <li class="apricot"><svg class="art" viewBox="0 0 340 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="--b:#5d6bd8;--h:#8a97f3"><circle cx="170" cy="120" r="150" fill="#ffbf7c"/><circle cx="170" cy="120" r="112" fill="#ffd09c"/><circle cx="170" cy="120" r="76" fill="#ffe2bf"/><use href="#suv" x="42" y="22" width="256" height="192"/></svg><h3>디지털 키 2가 있는 차</h3><p>차를 살 때 고르는 옵션인 경우가 많아요. 손잡이에 폰을 대서 여는 ‘디지털 키 2 터치’는 떨어져서 잠그고 여는 기능이 없어 쓸 수 없어요.</p></li>
+  <li class="lilac"><svg class="art" viewBox="0 0 340 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="74" cy="58" r="84" fill="#d5c3f1"/><g transform="rotate(-7 170 110)"><rect x="72" y="26" width="200" height="126" rx="20" fill="#ff8a75"/><path d="M72 100V46q0-20 20-20h160q20 0 20 20z" fill="#ffa595"/></g><g transform="rotate(4 170 110)"><rect x="76" y="50" width="196" height="126" rx="20" fill="#2a1630"/><circle cx="116" cy="86" r="15" fill="none" stroke="#ffb05c" stroke-width="8"/><path d="M131 86h54M170 86v14M184 86v11" stroke="#ffb05c" stroke-width="8" stroke-linecap="round"/><path d="M222 74q14 12 0 26M236 66q22 20 0 42" fill="none" stroke="#fff4e4" stroke-width="6" stroke-linecap="round"/></g><path d="M44 126h84q10 0 13 10a30 30 0 0 0 58 0q3-10 13-10h84q18 0 18 18v90H26v-90q0-18 18-18z" fill="#4a5bcb"/><path d="M44 126h84q10 0 13 10a30 30 0 0 0 58 0q3-10 13-10h84q18 0 18 18v4h-96a46 46 0 0 1-94 0H26v-4q0-18 18-18z" fill="#6d7ce6"/></svg><h3>삼성월렛에 등록한 차 키</h3><p>자동차 회사 앱에서 디지털 키를 만들고 삼성월렛에 넣어 두세요.</p></li>
  </ul>
  <div class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><p><strong>가장 쉬운 확인 방법</strong> 폰을 들고 차 옆에 서세요. 삼성월렛 차량 알림에 문을 잠그는 버튼이 보이면 쓸 수 있어요.</p></div>
 </div></section>
 
 <section id="safe"><div class="w split">
  <div><h2>잠겼는지는 직접 확인해 주세요</h2>
- <p class="lead">앱은 월렛에 잠가 달라고 요청하고 월렛의 답을 읽을 뿐이에요. 실제로 잠겼는지까지는 보장하지 못해요.</p></div>
+ <p class="lead">앱은 월렛에 잠가 달라고 요청하고 월렛의 답을 읽을 뿐이에요. 실제로 잠겼는지까지는 보장하지 못해요.</p><svg class="wink" viewBox="0 0 400 300" aria-hidden="true" style="--b:#3b3f86;--h:#6670c4"><use href="#suv"/></svg></div>
  <ul class="rules">
   <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><h3>떠나기 전에 한 번 돌아보세요</h3><p>등이 깜빡이거나 사이드미러가 접히는지 보고, 안 잠겼으면 직접 잠그세요.</p></li>
   <li><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg><h3>차에 사람이 남아 있으면 쉬게 하세요</h3><p>앱은 차 안에 누가 있는지 몰라요. 사람이나 반려동물을 두고 내릴 때는 먼저 ‘잠깐 쉬기’를 누르세요.</p></li>
@@ -237,15 +275,15 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
  <h2>내려서 잠기기까지</h2>
  <p class="lead">차 블루투스가 끊기면 내린 것으로 보고, 그때부터 차 신호와 걸음을 함께 재요.</p></div>
  <div class="street"><ol class="w">
-  <li><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><h3>내려요</h3><p>통화와 음악에 쓰는 차 블루투스가 끊겨요</p></li>
-  <li><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><h3>걸어가요</h3><p>신호가 약해지고 걸음이 이어지는지 봐요</p></li>
-  <li><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg><h3>잠금 요청</h3><p>빠른 잠금을 켜면 3m쯤에서 월렛 버튼을 눌러요</p></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><h3>내려요</h3><p>통화와 음악에 쓰는 차 블루투스가 끊겨요</p><span class="ft" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg></span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><h3>걸어가요</h3><p>신호가 약해지고 걸음이 이어지는지 봐요</p><span class="ft" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg></span></li>
+  <li><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg><h3>잠금 요청</h3><p>빠른 잠금을 켜면 3m쯤에서 월렛 버튼을 눌러요</p><span class="ft" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg></span></li>
   <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><h3>잠김 확인</h3><p>월렛이 잠그는 데 3초쯤 걸려요. 소식이 없으면 한 번 더 요청하고 알려 줘요</p></li>
  </ol></div>
  <div class="w"><p class="note"><strong>거리는 어림값이에요.</strong> 블루투스 신호로 재기 때문에 폰이 가방에 있거나 옆에 큰 차가 있으면 달라져요. 차 블루투스가 늦게 끊기는 날은 더 멀리서 잠겨요.</p></div>
 </section>
 
-<section id="real"><div class="w">
+<section id="real"><svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1270" cy="190" r="150" fill="#ffd08f"/><path d="M0 420V250L200 150 380 260 620 120 860 280 1080 190 1260 270 1440 170V420z" fill="#a34d80"/><path d="M0 420V330L260 240 520 340 800 250 1100 350 1440 260V420z" fill="#6d3473"/></svg><div class="w">
  <div class="txt"><h2>실제로 써 본 화면</h2>
  <p class="lead">쏘렌토로 걸어가면서 찍은 화면이에요. 두 장은 11초 차이이고, 그사이 앱이 월렛에 해제를 요청해서 문이 열렸어요.</p></div>
  <figure class="p1"><img class="phone" src="real-locked.webp" width="720" height="1491" loading="lazy" alt="문이 잠겼어요 화면. 밤 풍경에 신호 -86 dBm, 마지막 잠금 오늘 17:05, 마지막 열림 오늘 17:04"><figcaption><b>돌아오는 길, 잠김</b>발자국이 문 위로 올라갈수록 차에 가까워요.</figcaption></figure>
@@ -257,10 +295,10 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
  <h2>설치하기</h2>
  <p class="lead">Play 스토어에 없는 앱이라 파일로 설치해요. 휴대폰에서 이 페이지를 열고 따라 하세요.</p>
  <ol class="tickets">
-  <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
-  <li><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><h3>파일 받아서 열기</h3><p>맨 위의 ‘앱 내려받기’를 누르고, 다 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
-  <li><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><h3>설치 누르기</h3><p>이미 쓰고 있다면 지우지 말고 그 위에 설치하세요. 차와 설정이 그대로 남아요.</p></li>
-  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><h3>자동 차단 다시 켜기</h3><p>설치를 마쳤으면 되돌려 놓으세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>맨 위의 ‘앱 내려받기’를 누르고, 다 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></i><h3>설치 누르기</h3><p>이미 쓰고 있다면 지우지 말고 그 위에 설치하세요. 차와 설정이 그대로 남아요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i><h3>자동 차단 다시 켜기</h3><p>설치를 마쳤으면 되돌려 놓으세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
  </ol>
 </div></section>
 
@@ -298,7 +336,7 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
    <li><h3>‘빠른 잠금’ 켜기</h3><p>3m쯤에서 잠그고 싶을 때만 켜세요. 끄면 5~6m쯤에서 잠가요. 켜면 차 옆에서 짐을 꺼내거나 트렁크에 가는 동안 잠길 수 있어요.</p></li>
    <li><h3>‘다가오면 해제’ 켜기</h3><p>마지막에, 필요할 때만 켜세요. 집이나 사무실이 주차한 곳과 가까우면 켜지 마세요.</p></li>
   </ol>
-  <aside><img class="phone" src="settings.webp" width="720" height="1038" loading="lazy" alt="설정 화면. 멀어지면 잠금과 빠른 잠금이 켜져 있고 다가오면 해제는 꺼져 있다"></aside>
+  <aside class="gate"><img class="phone" src="settings.webp" width="720" height="1038" loading="lazy" alt="설정 화면. 멀어지면 잠금과 빠른 잠금이 켜져 있고 다가오면 해제는 꺼져 있다"></aside>
  </div>
 </div></section>
 
@@ -314,7 +352,7 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
    <ul class="fix"><li><h3>늦게 잠겨요</h3><svg class="mini lk" viewBox="0 0 320 96" aria-hidden="true"><rect y="50" width="320" height="34" rx="17"/><path class="d" d="M16 67H246"/><path class="was" d="M102 34V84"/><path class="now" d="M154 26V84"/><path class="ar" d="M110 40H144m-7 -6l7 6l-7 6"/><rect class="tag" x="130" y="2" width="48" height="26" rx="9"/><text x="154" y="20">잠금</text><g class="cr" transform="translate(262 53)"><rect width="50" height="28" rx="9"/><path d="M12 5h7v18h-7zM33 5h6v18h-6z"/></g></svg><p>잠금 지점을 ‘더 가까이’, 또는 빠른 잠금 켜기</p></li><li><h3>차 옆인데 잠겨요</h3><svg class="mini lk" viewBox="0 0 320 96" aria-hidden="true"><rect y="50" width="320" height="34" rx="17"/><path class="d" d="M16 67H246"/><path class="was" d="M169 34V84"/><path class="now" d="M106 26V84"/><path class="ar" d="M161 40H116m7 -6l-7 6l7 6"/><rect class="tag" x="82" y="2" width="48" height="26" rx="9"/><text x="106" y="20">잠금</text><g class="cr" transform="translate(262 53)"><rect width="50" height="28" rx="9"/><path d="M12 5h7v18h-7zM33 5h6v18h-6z"/></g></svg><p>잠금 지점을 ‘더 멀리’, 빠른 잠금 끄기</p></li><li><h3>문 앞에서 기다려요</h3><svg class="mini ul" viewBox="0 0 320 96" aria-hidden="true"><rect y="50" width="320" height="34" rx="17"/><path class="d" d="M16 67H246"/><path class="was" d="M178 34V84"/><path class="now" d="M126 26V84"/><path class="ar" d="M170 40H136m7 -6l-7 6l7 6"/><rect class="tag" x="102" y="2" width="48" height="26" rx="9"/><text x="126" y="20">해제</text><g class="cr" transform="translate(262 53)"><rect width="50" height="28" rx="9"/><path d="M12 5h7v18h-7zM33 5h6v18h-6z"/></g></svg><p>해제 지점을 ‘더 멀리’</p></li><li><h3>너무 일찍 열려요</h3><svg class="mini ul" viewBox="0 0 320 96" aria-hidden="true"><rect y="50" width="320" height="34" rx="17"/><path class="d" d="M16 67H246"/><path class="was" d="M106 34V84"/><path class="now" d="M164 26V84"/><path class="ar" d="M114 40H154m-7 -6l7 6l-7 6"/><rect class="tag" x="140" y="2" width="48" height="26" rx="9"/><text x="164" y="20">해제</text><g class="cr" transform="translate(262 53)"><rect width="50" height="28" rx="9"/><path d="M12 5h7v18h-7zM33 5h6v18h-6z"/></g></svg><p>해제 지점을 ‘더 가까이’</p></li></ul>
    <p class="note">두 지점은 8 이상 떨어져야 해요. 너무 가까우면 차 근처에서 잠겼다 열렸다 할 수 있어서 앱이 막아요.</p>
   </div>
-  <aside><img class="phone" src="road.webp" width="720" height="1100" loading="lazy" alt="거리 맞추기 화면. 길 위에 잠금 -83, 해제 -75 깃발이 있고 아래에 더 멀리, 더 가까이 버튼이 있다"></aside>
+  <aside class="gate"><img class="phone" src="road.webp" width="720" height="1100" loading="lazy" alt="거리 맞추기 화면. 길 위에 잠금 -83, 해제 -75 깃발이 있고 아래에 더 멀리, 더 가까이 버튼이 있다"></aside>
  </div>
 </div></section>
 
@@ -347,11 +385,11 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
    <li><h3>로그 번호 알려 주기</h3><p>보내면 번호가 나와요. 문의할 때 그 번호를 말해 주세요.</p></li>
   </ol>
  </div>
- <aside><img class="phone" src="log.webp" width="720" height="794" loading="lazy" alt="기록 화면. 로그 보내기 버튼과 잠김, 잠금 해제 기록이 보인다"></aside>
+ <aside class="gate"><img class="phone" src="log.webp" width="720" height="794" loading="lazy" alt="기록 화면. 로그 보내기 버튼과 잠김, 잠금 해제 기록이 보인다"></aside>
 </div></section>
 </main>
 
-<footer><div class="w">
+<footer><div class="end"><svg class="sc" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff4e4"><circle cx="663" cy="87" r="1.3"/><circle cx="1333" cy="34" r="1"/><circle cx="1097" cy="58" r="1.3"/><circle cx="1193" cy="39" r="2"/><circle cx="439" cy="29" r="1"/><circle cx="888" cy="224" r="1"/><circle cx="492" cy="56" r="2"/><circle cx="869" cy="40" r="2"/><circle cx="253" cy="124" r="2"/><circle cx="1284" cy="308" r="1"/><circle cx="1181" cy="309" r="1.3"/><circle cx="101" cy="123" r="1"/><circle cx="1140" cy="78" r="1.3"/><circle cx="858" cy="83" r="2"/><circle cx="241" cy="302" r="1.3"/><circle cx="1147" cy="102" r="1"/><circle cx="1191" cy="302" r="2"/><circle cx="384" cy="200" r="1"/><circle cx="1121" cy="42" r="2"/><circle cx="122" cy="326" r="1"/><circle cx="1016" cy="282" r="1.3"/><circle cx="643" cy="248" r="2"/><circle cx="928" cy="195" r="1.3"/><circle cx="508" cy="102" r="2"/><circle cx="499" cy="51" r="2"/><circle cx="614" cy="278" r="1.3"/><circle cx="703" cy="239" r="1.3"/><circle cx="1247" cy="47" r="1"/><circle cx="1048" cy="224" r="1"/><circle cx="700" cy="87" r="1.3"/><circle cx="863" cy="30" r="2"/><circle cx="158" cy="295" r="2"/><circle cx="642" cy="184" r="2"/><circle cx="717" cy="314" r="1.3"/><circle cx="1187" cy="243" r="1"/><circle cx="191" cy="148" r="1.3"/><circle cx="1427" cy="43" r="1"/><circle cx="1436" cy="168" r="2"/><circle cx="1183" cy="238" r="1.3"/><circle cx="790" cy="187" r="1"/><circle cx="945" cy="191" r="1"/><circle cx="1251" cy="69" r="1.3"/><circle cx="120" cy="121" r="1.3"/><circle cx="264" cy="136" r="1.3"/><circle cx="800" cy="264" r="1"/><circle cx="340" cy="239" r="1.3"/></g><path d="M0 400V300L180 210 330 290 520 180 760 300 940 220 1130 300 1290 200 1440 280V400z" fill="#262a6b"/><path d="M0 400v-47h81v47zM141 400v-73h68v73zM269 400v-41h83v41zM366 400v-74h54v74zM480 400v-65h89v65zM583 400v-33h84v33zM667 400v-43h50v43zM731 400v-68h68v68zM799 400v-36h55v36zM914 400v-40h90v40zM1004 400v-49h79v49zM1097 400v-52h56v52zM1167 400v-44h86v44zM1253 400v-77h71v77zM1338 400v-76h74v76zM1412 400v-71h76v71z" fill="#1b1d50"/><path d="M66 367h6v9h-6zM189 341h6v9h-6zM153 363h6v9h-6zM171 363h6v9h-6zM189 363h6v9h-6zM281 373h6v9h-6zM299 373h6v9h-6zM528 349h6v9h-6zM492 371h6v9h-6zM510 371h6v9h-6zM528 371h6v9h-6zM546 371h6v9h-6zM595 381h6v9h-6zM697 371h6v9h-6zM761 346h6v9h-6zM944 374h6v9h-6zM1070 365h6v9h-6zM1233 370h6v9h-6zM1283 337h6v9h-6zM1283 381h6v9h-6zM1350 360h6v9h-6zM1368 360h6v9h-6zM1386 360h6v9h-6zM1350 382h6v9h-6zM1424 365h6v9h-6z" fill="#ffc67d"/></svg><i class="moon"></i><div class="w"><a class="btn" id="apk2" href="https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk">앱 내려받기</a><a class="btn sub" href="#top">맨 위로</a><img src="car.webp" width="1100" height="515" loading="lazy" alt=""></div></div><div class="w">
  <p>워크인아웃록</p>
  <p>휴대폰 메뉴 이름은 One UI 버전에 따라 조금 다를 수 있어요.</p>
  <p>화면 속 쏘렌토 사진은 기아 제품 이미지이고 저작권은 기아에 있어요. 배경을 지우고 크기를 바꿨어요.</p>
@@ -393,7 +431,7 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
  var B='https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/';
  fetch(B+'update.json').then(function(r){return r.json()}).then(function(u){
   if(!/^\d+\.\d+\.\d+$/.test(u.versionName))return;
-  if(u.url===B+'walkinoutlock-'+u.versionName+'.apk')$('apk').href=u.url;
+  if(u.url===B+'walkinoutlock-'+u.versionName+'.apk')$('apk').href=$('apk2').href=u.url;
   $('apk').textContent='앱 내려받기 ('+u.versionName+')';
   var h=$('newsT');h.textContent=u.versionName+'에서 바뀐 것';
   var l=$('news');String(u.notes||'').split('\n').forEach(function(x){x=x.replace(/^•\s*/,'').trim();if(x){var i=document.createElement('li');i.textContent=x;l.appendChild(i)}});h.hidden=l.hidden=!l.children.length;
