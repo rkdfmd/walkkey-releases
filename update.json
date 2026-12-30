@@ -1,7 +1,7 @@
 {
-  "versionCode": 37,
-  "versionName": "0.3.34",
-  "notes": "• 차에 타기 전이나 걷기를 멈춘 지 오래된 걸음으로 문을 잠그지 않도록 했어요\n• 차량 블루투스 연결 알림이 겹쳐도 하차 감시와 잠금 확인을 이어가요\n• 차 안에서 신호가 약해도 걷지 않으면 3분 뒤 감지를 쉬어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.34.apk",
-  "sha256": "cde9011842273fcff220a2430f669e2def9f6c1b299b5fe40082a31971ceef04"
+  "versionCode": 38,
+  "versionName": "0.3.35",
+  "notes": "• 건물에서 나와 몇 걸음 만에 차에 와도 더 일찍 열어요\n• 차가 잠금을 받아 주지 않으면 기다리지 않고 바로 다시 잠가요\n• 잠금에 실패한 뒤 다시 멀어질 때 더 빨리 잠가요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.35.apk",
+  "sha256": "840dd157c08217dfe61a8cd0ff68cb22c1e1356384702234e97824247ff2f67c"
 }
