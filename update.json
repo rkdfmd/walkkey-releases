@@ -1,7 +1,7 @@
 {
-  "versionCode": 38,
-  "versionName": "0.3.35",
-  "notes": "• 건물에서 나와 몇 걸음 만에 차에 와도 더 일찍 열어요\n• 차가 잠금을 받아 주지 않으면 기다리지 않고 바로 다시 잠가요\n• 잠금에 실패한 뒤 다시 멀어질 때 더 빨리 잠가요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.35.apk",
-  "sha256": "840dd157c08217dfe61a8cd0ff68cb22c1e1356384702234e97824247ff2f67c"
+  "versionCode": 39,
+  "versionName": "0.3.36",
+  "notes": "• 뛰어올 때 더 일찍 열어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.36.apk",
+  "sha256": "362f01af06f9f8c7ea201580615b8873140616853ccb2eb9aa21a119b799dc0b"
 }
