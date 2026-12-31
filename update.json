@@ -1,7 +1,7 @@
 {
-  "versionCode": 40,
-  "versionName": "0.3.37",
-  "notes": "• 업데이트 확인용이에요. 기능은 그대로예요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.37.apk",
-  "sha256": "8177065052681cc2c60e03a9c07e71ff7b41839b82241cd5f94c3f01b3a9e8c6"
+  "versionCode": 41,
+  "versionName": "0.3.38",
+  "notes": "• 차에서 멀리 있을 때 신호가 잠깐 강해져 문이 열렸다 다시 잠기는 현상을 줄였어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.38.apk",
+  "sha256": "49d0db44503d7e9590c3db67c3500d89572e254d8c9d7330b9cab35af96fbdad"
 }
