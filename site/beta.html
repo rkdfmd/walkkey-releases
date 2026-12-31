@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15142A">
+<meta name="description" content="워크인아웃록 베타 테스터 신청">
+<meta property="og:title" content="워크인아웃록 베타 테스터 신청">
+<meta property="og:description" content="내 휴대폰이 UWB를 지원하는지 확인하고 바로 신청하세요.">
+<title>베타 테스터 신청 - 워크인아웃록</title>
+<link rel="icon" href="icon-s.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
+<script src="beta.js" defer></script>
+<style>
+@font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--lilac:#e7dcf8;--ink:#2a1630}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.7 "Samsung One","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,.sign{font-family:"Walkinout Sign","Samsung One",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.12}h2{font-size:28px}
+p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}a{color:var(--apricot);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:8px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#5a3a86,#c25a86 38%,#ff9a6b 70%,#ffc27a);padding:clamp(22px,4vw,52px) clamp(20px,4vw,60px) 0}
+.pin{position:sticky;top:clamp(22px,4vw,52px);min-height:min(760px,calc(100vh - 60px));display:flex;flex-direction:column}
+.sky::before{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#2d2650,#15142a);z-index:-1}
+.brand{display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(22px,5vw,60px);font-size:21px;color:var(--cream);text-decoration:none}.brand img{border-radius:12px}
+.big{font-size:19px;max-width:25em;margin:18px 0 22px;text-shadow:0 1px 10px #2a163088}
+.seat{align-self:flex-start;background:#1d1a3f;border-radius:26px;padding:16px 22px;max-width:100%}.seat b{display:block;font-size:24px}
+.bar{height:12px;border-radius:6px;background:#ffffff2b;margin-top:10px;width:240px;max-width:100%;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--apricot);width:0}
+.seat p{font-size:15px;margin-top:8px;max-width:24em}
+.car{margin-top:auto;padding-top:26px;max-width:540px;width:100%;filter:drop-shadow(0 16px 10px #0b0a1988)}
+main{padding:clamp(28px,4vw,56px) clamp(20px,4vw,60px) 60px;display:grid;gap:18px;align-content:start;max-width:760px}
+.card{background:var(--asphalt);border-radius:32px;padding:28px 28px 30px;scroll-margin-top:16px}
+.no{display:flex;gap:14px;align-items:center;margin-bottom:10px}.no i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--apricot);color:var(--ink);display:grid;place-items:center;font:400 23px/1 "Walkinout Sign",sans-serif}
+.card>p{color:var(--haze)}
+label.f{display:block;font-weight:700;margin-top:20px}
+select,input[type=text],input[type=email]{display:block;width:100%;height:56px;margin-top:8px;padding:0 18px;border-radius:18px;border:2px solid #7d78a8;background:var(--night);color:var(--cream);font:inherit;font-weight:400}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb05c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 16px center/20px no-repeat}
+#code,#cancelCode{font-size:26px;letter-spacing:8px;text-align:center;font-weight:700}
+.r{margin-top:18px;border-radius:24px;padding:18px 20px;background:var(--raised)}.r b{display:block;font-size:19px}.r.ok{background:var(--apricot);color:var(--ink)}.r.no2{background:var(--coral);color:var(--ink)}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:700}fieldset p{color:var(--haze);font-size:16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pick label{display:flex;gap:10px;align-items:center;min-height:56px;padding:8px 16px;border-radius:18px;border:2px solid #7d78a8;cursor:pointer}.pick label:has(:checked){border-color:var(--apricot);background:var(--raised)}
+input[type=radio],input[type=checkbox]{accent-color:var(--apricot);width:22px;height:22px;flex:none;margin:0}
+.ck{display:flex;gap:12px;margin-top:18px;cursor:pointer}.ck input{margin-top:4px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;margin-top:22px;padding:8px 26px;border:0;border-radius:29px;background:var(--apricot);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.6;cursor:default}
+.btn.sub{background:var(--raised);color:var(--cream)}
+.link{border:0;background:none;color:var(--apricot);font:inherit;padding:10px 0;margin-top:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.err{margin-top:16px;color:#ffb3a5!important;font-weight:700}
+details{margin-top:12px}summary{cursor:pointer;color:var(--apricot);padding:8px 0}
+dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin-top:10px}
+.know{background:var(--cream);color:var(--ink)}.know li{padding:14px 0;border-bottom:2px solid #2a163026}.know li:last-child{border:0;padding-bottom:0}.know b{display:block}.know a{color:#6b2a5e}
+#end{background:var(--lilac);color:var(--ink)}#end>p{color:inherit;margin-top:10px}
+#cancel>summary{font-weight:700;padding:0;color:var(--cream)}#cancel{margin:0}#cancel p{color:var(--haze);margin-top:10px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.pin{position:static;min-height:0}.car{max-width:380px;margin-inline:auto}.sky{padding-bottom:16px}main{max-width:680px;width:100%;margin-inline:auto}}
+@media(max-width:480px){.card{padding:24px 20px 26px;border-radius:28px}h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="sky"><div class="pin">
+ <a class="brand sign" href="/"><img src="icon-s.png" alt="" width="44" height="44">워크인아웃록</a>
+ <h1>베타 테스터를<br>찾아요</h1>
+ <p class="big">걸어가면 잠그고 돌아오면 여는 갤럭시 앱이에요. 내 차에서 써 보고 어땠는지 알려 주세요.</p>
+ <div class="seat" aria-live="polite"><b class="sign" id="seat">자리를 확인하고 있어요</b><div class="bar" id="bar" hidden><i></i></div><p id="notice" hidden></p></div>
+ <picture><source srcset="car.avif" type="image/avif"><img class="car" src="car.webp" width="1100" height="515" alt=""></picture>
+</div></header>
+
+<main>
+ <noscript><p class="card">신청하려면 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+ <section class="card" id="c1"><div class="no"><i>1</i><h2>휴대폰 확인</h2></div>
+  <p>폰을 주머니에 둔 채 문을 여닫으려면 UWB(초광대역 통신)가 있는 갤럭시여야 해요.</p>
+  <div class="r" id="auto" role="status" hidden><b></b><span></span></div>
+  <button type="button" class="link" id="other" hidden>다른 휴대폰으로 참여할게요</button>
+  <div id="pickBox"><label class="f" for="phone">차 키를 등록한 휴대폰</label><select id="phone"><option value="">기종을 골라 주세요</option></select></div>
+  <fieldset id="uwbBox" hidden><legend>휴대폰 설정에 UWB 스위치가 있나요?</legend><p>설정 맨 위 돋보기에서 ‘UWB’를 검색해 보세요.</p><div class="pick"><label><input type="radio" name="uwb" value="y">있어요</label><label><input type="radio" name="uwb" value="n">없어요</label></div></fieldset>
+  <div class="r" id="phoneR" role="status" hidden><b></b><span></span></div>
+ </section>
+
+ <section class="card" id="shut" hidden><h2 id="shutT"></h2><p id="shutP" style="margin-top:10px"></p><a class="btn sub" href="/">사용 안내 보기</a></section>
+
+ <section class="card" id="c2" hidden><div class="no"><i>2</i><h2>차 확인</h2></div>
+  <p>디지털 키 2가 들어간 차여야 해요.</p>
+  <label class="f" for="car">차</label><select id="car"><option value="">차를 골라 주세요</option><option>기아 쏘렌토</option><option>기아 스포티지</option><option>현대 싼타페</option><option>현대 투싼</option><option value="x">목록에 없어요</option></select>
+  <label class="f" id="typedL" hidden>차 이름<input type="text" id="typed" maxlength="40" autocomplete="off" placeholder="예: 기아 카니발"></label>
+  <label class="f" for="year">연식</label><select id="year"><option value="">연식을 골라 주세요</option></select>
+  <fieldset><legend>폰을 주머니에 넣은 채 차 문이 열리나요?</legend><p>손잡이를 만지거나 가까이 가기만 해도 열리면 ‘열려요’예요.</p><div class="pick"><label><input type="radio" name="hands" value="y">열려요</label><label><input type="radio" name="hands" value="n">폰을 대야 해요</label></div></fieldset>
+  <div class="r" id="carR" role="status" hidden><b></b><span></span></div>
+ </section>
+
+ <section class="card" id="c3" hidden><div class="no"><i>3</i><h2>메일 주소</h2></div>
+  <p id="mailP">이 주소로 확인 번호와 앱 받는 링크를 보내요.</p>
+  <form id="go" novalidate>
+   <label class="f" for="email">메일</label><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="name@example.com">
+   <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+   <label class="ck"><input type="checkbox" id="safety"><span>차가 잠겼는지 직접 확인하고, 테스트하는 동안 실물 키를 가지고 다닐게요.</span></label>
+   <label class="ck"><input type="checkbox" id="consent"><span>아래 신청 정보를 모으고 쓰는 데 동의해요.</span></label>
+   <details><summary>모으는 정보 보기</summary><dl>
+    <dt>쓰는 곳</dt><dd>베타 테스터 선정, 확인 번호와 안내 메일 보내기, 보내 주신 로그 확인</dd>
+    <dt>모으는 것</dt><dd>메일 주소, 휴대폰 기종, 차 이름과 연식, 들어온 경로(예: 카페). 로그 메모에 테스터 번호를 적으면 그 로그가 신청 정보와 이어져요.</dd>
+    <dt>보관하는 곳</dt><dd>Cloudflare 서버에 보관하고, 메일은 개발자의 메일 계정으로 보내요.</dd>
+    <dt>보관 기간</dt><dd>베타 테스트가 끝나고 30일 안에 지워요. 확인 번호를 적지 않은 신청은 하루 뒤, 취소한 신청은 바로 지워요.</dd>
+    <dt>동의하지 않으면</dt><dd>동의하지 않아도 되지만, 연락할 수 없어서 참여할 수 없어요.</dd></dl></details>
+   <p class="err" id="e3" role="alert" hidden></p>
+   <button class="btn" id="send">확인 번호 받기</button>
+  </form>
+ </section>
+
+ <section class="card" id="c4" hidden><div class="no"><i>4</i><h2>확인 번호</h2></div>
+  <p><strong id="to"></strong>로 보낸 6자리 번호를 30분 안에 적어 주세요. 번호를 적어야 신청이 끝나요.</p>
+  <form id="conf" novalidate><label class="f" for="code">확인 번호</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+   <p class="err" id="e4" role="alert" hidden></p><button class="btn" id="done">신청 마치기</button></form>
+  <p style="margin-top:14px">메일이 안 보이면 스팸함도 봐 주세요. 이미 신청한 주소에는 번호 대신 안내 메일이 다시 가요.</p>
+  <button type="button" class="link" id="again">메일 주소 고치기</button>
+ </section>
+
+ <section class="card" id="end" tabindex="-1" hidden><h2 id="endT"></h2><p id="endP"></p><a class="btn" href="/#install">설치 방법 보기</a></section>
+
+ <section class="card know"><h2>신청하기 전에</h2><ul>
+  <li><b>아직 시험 중이에요</b>실제로 확인한 차는 쏘렌토(MQ4 페이스리프트)와 갤럭시 S23 울트라뿐이에요. 다른 차에서는 안 될 수 있어요.</li>
+  <li><b>잠겼는지까지 보장하지는 못해요</b>떠나기 전에 등이 깜빡이거나 사이드미러가 접히는지 꼭 봐 주세요.</li>
+  <li><b>잘된 날도, 안된 날도 알려 주세요</b>앱에서 ‘로그 보내기’를 누르고 한 줄만 적으면 돼요.</li>
+  <li><a href="/">설치와 사용 안내 보기</a></li></ul></section>
+
+ <details class="card" id="cancel"><summary>신청 취소하기</summary>
+  <p id="cancelP">신청한 메일 주소로 확인 번호를 보내요. 번호를 적으면 신청이 취소되고 적어 주신 정보를 지워요.</p>
+  <form id="cancelGo" novalidate><label class="f" for="cancelEmail">메일</label><input type="email" id="cancelEmail" autocomplete="email" inputmode="email" maxlength="200" placeholder="name@example.com"><button class="btn sub" id="cancelSend">취소 확인 번호 받기</button></form>
+  <form id="cancelConf" novalidate hidden><label class="f" for="cancelCode">확인 번호</label><input type="text" id="cancelCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn sub" id="cancelDone">신청 취소하기</button></form>
+  <p class="err" id="e5" role="alert" hidden></p>
+ </details>
+</main>
+</div>
+</body>
+</html>
