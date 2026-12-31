@@ -1,7 +1,7 @@
 {
-  "versionCode": 39,
-  "versionName": "0.3.36",
-  "notes": "• 뛰어올 때 더 일찍 열어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.36.apk",
-  "sha256": "362f01af06f9f8c7ea201580615b8873140616853ccb2eb9aa21a119b799dc0b"
+  "versionCode": 40,
+  "versionName": "0.3.37",
+  "notes": "• 업데이트 확인용이에요. 기능은 그대로예요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.37.apk",
+  "sha256": "8177065052681cc2c60e03a9c07e71ff7b41839b82241cd5f94c3f01b3a9e8c6"
 }
