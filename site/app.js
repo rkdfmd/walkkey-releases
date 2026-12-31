@@ -1,0 +1,40 @@
+(function(){
+ var $=function(i){return document.getElementById(i)},hero=$('top'),pos=$('pos'),arc=$('arc'),me=$('me'),len=arc.getTotalLength(),locked=false,wait=0,going=0,target=null;
+ function say(a,b){$('s1').textContent=a;$('s2').textContent=b}
+ function sky(){hero.classList.toggle('lk',locked);hero.style.setProperty('--n',locked?1:0)}
+ function flash(){hero.classList.remove('blink');void hero.offsetWidth;hero.classList.add('blink')}
+ function ask(lock){if(target===lock)return;target=lock;clearTimeout(wait);say(lock?'잠금 요청':'해제 요청','월렛의 답을 기다려요');
+  wait=setTimeout(function(){locked=lock;target=null;sky();flash();say(lock?'문이 잠겼어요':'문이 열렸어요',lock?'이제 차로 돌아와 보세요':'타면 돼요');step()},900)}
+ function step(){var v=+pos.value,m=(100-v)*.12,p=12+v*.66,at=arc.getPointAtLength(len*p/100);
+  me.setAttribute('transform','translate('+at.x+' '+at.y+')');arc.style.strokeDasharray=p+' 200';
+  var d=m<.6?'차 앞':m.toFixed(0)+'m쯤';pos.setAttribute('aria-valuetext',d+(locked?', 잠김':', 열림'));
+  if(target!==null)return;
+  if(!locked&&m>=5.5)ask(true);else if(locked&&m<=4)ask(false);
+  else if(!locked)say(m<.6?'차 앞이에요':'걸어가는 중',m<.6?'왼쪽으로 걸어가 보세요':'신호와 걸음을 함께 봐요')}
+ function stop(){going=0}
+ pos.addEventListener('input',function(){stop();step()});pos.addEventListener('pointerdown',stop);pos.addEventListener('keydown',stop);
+ // 처음 한 번만 저절로 걸어갔다가 돌아온다
+ function auto(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;going=1;var t0=null;
+  requestAnimationFrame(function f(t){if(!going)return;t0=t0===null?t:t0;var s=(t-t0)/1000-1.2,v=s<0?100:s<4?100-s*22:s<6.5?12:s<10.5?12+(s-6.5)*22:100;
+   if(+pos.value!==Math.round(v)){pos.value=v;step()}if(s<10.6)requestAnimationFrame(f);else going=0})}
+ sky();step();auto();
+
+ var bar=$('bar'),links=[].slice.call(document.querySelectorAll('nav a')),nav=document.querySelector('nav .w'),cur=null,busy=0;
+ function mark(){busy=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+  var on=null;links.forEach(function(a){if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)on=a});
+  if(on!==cur){if(cur){cur.classList.remove('on');cur.removeAttribute('aria-current')}cur=on;if(on){on.classList.add('on');on.setAttribute('aria-current','true');nav.scrollLeft=on.offsetLeft-nav.offsetLeft-nav.clientWidth/2+on.offsetWidth/2}}}
+ addEventListener('scroll',function(){if(!busy)busy=requestAnimationFrame(mark)},{passive:true});mark();
+
+ var K='walkinoutlock-setup',s={},boxes=[].slice.call(document.querySelectorAll('[data-k]'));try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ function left(){var n=boxes.filter(function(b){return b.checked}).length;$('left').textContent=['다섯 가지 남았어요','네 가지 남았어요','세 가지 남았어요','두 가지 남았어요','하나 남았어요','준비가 끝났어요'][n];$('mv').style.left='calc((100% - min(32%,190px) - 10px)*'+n/5+')'}
+ boxes.forEach(function(b){b.checked=!!s[b.dataset.k];b.addEventListener('change',function(){s[b.dataset.k]=b.checked;left();try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});left();
+
+ var B='https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/';
+ fetch(B+'update.json').then(function(r){return r.json()}).then(function(u){
+  if(!/^\d+\.\d+\.\d+$/.test(u.versionName))return;
+  if(u.url===B+'walkinoutlock-'+u.versionName+'.apk')$('apk').href=$('apk2').href=u.url;
+  $('apk').textContent='앱 내려받기 ('+u.versionName+')';
+  var h=$('newsT');h.textContent=u.versionName+'에서 바뀐 것';
+  var l=$('news');String(u.notes||'').split('\n').forEach(function(x){x=x.replace(/^•\s*/,'').trim();if(x){var i=document.createElement('li');i.textContent=x;l.appendChild(i)}});h.hidden=l.hidden=!l.children.length;
+ }).catch(function(){});
+})();
