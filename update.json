@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "0.3.42",
-  "notes": "• 멀리서 신호가 조금 강해져도 차에 더 가까워질 때까지 기다려요\n• 먼저 연 뒤 계속 다가오는 중에 문이 다시 잠기는 현상을 줄였어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.42.apk",
-  "sha256": "330e8bbf5bb685c4f60b0b517188e5cd977f88fb7a436b408ccd60279143f1ef"
+  "versionCode": 46,
+  "versionName": "0.3.43",
+  "notes": "• 오래 걸어오면서 차 신호가 뚜렷하게 강해지면 문을 조금 더 일찍 열어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.43.apk",
+  "sha256": "9527ca70f2b53b040acf185af451df8ccea10ecccf9d35e6fe99b95b45cc0770"
 }
