@@ -1,7 +1,7 @@
 {
-  "versionCode": 44,
-  "versionName": "0.3.41",
-  "notes": "• 늦게 열린 원인을 찾기 쉽게 로그에 걸음 수를 남겨요. 잠금과 해제는 그대로예요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.41.apk",
-  "sha256": "a77d61708cbe9b5c3d2f7cd5099e5df35aedf69b4f9f6f143b93fabf55efa4d5"
+  "versionCode": 45,
+  "versionName": "0.3.42",
+  "notes": "• 멀리서 신호가 조금 강해져도 차에 더 가까워질 때까지 기다려요\n• 먼저 연 뒤 계속 다가오는 중에 문이 다시 잠기는 현상을 줄였어요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.42.apk",
+  "sha256": "330e8bbf5bb685c4f60b0b517188e5cd977f88fb7a436b408ccd60279143f1ef"
 }
