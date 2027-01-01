@@ -1,7 +1,7 @@
 {
-  "versionCode": 42,
-  "versionName": "0.3.39",
-  "notes": "• 잠그고 잠깐 다녀와 1분 안에 돌아올 때 더 일찍 열어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.39.apk",
-  "sha256": "c51aa00003cb807722b22710e9070cdfec4571e9940000d4e480bc889cc3d4c0"
+  "versionCode": 43,
+  "versionName": "0.3.40",
+  "notes": "• 팰리세이드처럼 스스로 잠그는 차를 요청 없이 기록만 할 수 있어요(내 차 탭 맨 아래)",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.40.apk",
+  "sha256": "97790fb5d634f528e78f20bef30e21e40a30a12e8ca686eee1f0b222e9c53d6c"
 }
