@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-s.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
-<script src="beta.js?v=car1" defer></script>
+<script src="beta.js?v=models2" defer></script>
 <style>
 @font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--lilac:#e7dcf8;--ink:#2a1630}
@@ -59,6 +59,10 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
 @media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.pin{position:static;min-height:0}.car{max-width:380px;margin-inline:auto}.sky{padding-bottom:16px}main{max-width:680px;width:100%;margin-inline:auto}}
 @media(max-width:480px){.card{padding:24px 20px 26px;border-radius:28px}h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.modelHelp{color:var(--haze);font-size:15px;margin-top:8px}
+#modelR b{margin-bottom:6px}
+#modelR.factory{background:var(--lilac);color:var(--ink)}
+#c2 details p{color:var(--haze);font-size:16px}
 </style>
 </head>
 <body>
@@ -84,19 +88,27 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
  </section>
 
  <section class="card" id="c2"><div class="no"><i>2</i><h2>차량 확인</h2></div>
-  <p>같은 차종과 연식이라도 옵션이 달라요. 계약서나 차량 사양표에서 디지털 키 종류를 확인하세요.</p>
-  <label class="f" for="car">차</label><select id="car"><option value="">차를 골라 주세요</option><option>기아 쏘렌토</option><option>기아 스포티지</option><option>현대 싼타페</option><option>현대 투싼</option><option value="x">목록에 없어요</option></select>
-  <label class="f" id="typedL" hidden>차 이름<input type="text" id="typed" maxlength="40" autocomplete="off" placeholder="예: 기아 카니발"></label>
+  <p>국내 판매 모델 기준이에요. 연식이 같아도 모델이 다를 수 있어요. 계약서의 차량명과 출시 시기를 확인하세요.</p>
+  <label class="f" for="car">차종</label><select id="car" disabled><option value="">차종을 골라 주세요</option></select>
+  <div id="variantBox" hidden>
+   <label class="f" for="variant">세부 모델 · 차종 코드</label>
+   <select id="variant"><option value="">세부 모델을 골라 주세요</option></select>
+   <p class="modelHelp">PE는 페이스리프트(부분변경)를 뜻해요. 날짜는 국내 출시 시기예요.</p>
+  </div>
+  <div class="r" id="modelR" role="status" hidden><b></b><span></span></div>
+  <label class="f" id="typedL" hidden>차 이름과 세부 모델<input type="text" id="typed" maxlength="40" autocomplete="off" placeholder="예: 기아 카니발 KA4 PE"></label>
+  <div id="optionChecks" hidden>
   <label class="f" for="year">연식</label><select id="year"><option value="">연식을 골라 주세요</option></select>
   <label class="f" for="keyType">내 차의 디지털 키</label>
   <select id="keyType"><option value="">종류를 골라 주세요</option><option value="dk2">디지털 키 2 (UWB)</option><option value="dk1">디지털 키 1</option><option value="touch">디지털 키 2 터치</option><option value="none">미장착</option><option value="unknown">잘 모르겠어요</option></select>
-  <div class="r" id="dk1"><b>디지털 키 1 차량</b>이번 베타는 디지털 키 2의 삼성월렛 알림 버튼을 사용해요. 디지털 키 1 차량은 참여할 수 없어요.</div>
-  <div class="r"><b>순정 워크어웨이 락이 있는 차량</b>내려서 멀어지면 차가 알아서 잠기는 기능이에요. 순정 기능을 쓰면 앱의 ‘멀어지면 잠금’은 꺼 두세요. 디지털 키 2와 아래 조건을 갖추면 참여할 수 있어요.</div>
   <div id="keyChecks" hidden>
    <fieldset><legend>실물 스마트키 없이 폰만 주머니에 넣고 문을 열 수 있나요?</legend><p>손잡이를 잡거나 차에 다가갔을 때 열리는지 확인하세요.</p><div class="pick"><label><input type="radio" name="hands" value="y">열려요</label><label><input type="radio" name="hands" value="n">안 열려요</label></div></fieldset>
    <fieldset><legend>삼성월렛 차량 알림에서 잠금·해제 버튼이 보이나요?</legend><p>차 옆에서 휴대폰 알림창을 내려 차량 알림을 펼쳐 보세요.</p><div class="pick"><label><input type="radio" name="wallet" value="y">보여요</label><label><input type="radio" name="wallet" value="n">안 보여요</label></div></fieldset>
   </div>
+  </div>
   <div class="r" id="carR" role="status" hidden><b></b><span></span></div>
+  <details><summary>순정 워크어웨이 락이 있는 차량</summary><p>더 뉴 싼타페(MX5 PE)와 디 올 뉴 투싼(NX5)은 차에서 멀어지면 문을 잠그는 기능이 기본이에요. 순정 잠금을 쓰면 앱의 ‘멀어지면 잠금’을 꺼 두세요. 디지털 키 2 장착 여부는 별도로 확인하세요.</p></details>
+  <details><summary>디지털 키 1과 디지털 키 2 터치 차량</summary><p>이번 베타는 디지털 키 2(UWB)와 삼성월렛 차량 알림의 잠금·해제 버튼이 필요해요. 디지털 키 1과 디지털 키 2 터치는 지원하지 않아요.</p></details>
  </section>
 
  <section class="card" id="shut" hidden><h2 id="shutT"></h2><p id="shutP" style="margin-top:10px"></p><a class="btn sub" href="/">사용 안내 보기</a></section>
@@ -110,7 +122,7 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
    <label class="ck"><input type="checkbox" id="consent"><span>아래 신청 정보를 모으고 쓰는 데 동의해요.</span></label>
    <details><summary>모으는 정보 보기</summary><dl>
     <dt>쓰는 곳</dt><dd>베타 테스터 선정, 다운로드 권한 확인, 확인 번호와 안내 메일 보내기, 보내 주신 로그 확인</dd>
-    <dt>모으는 것</dt><dd>메일 주소, 휴대폰 기종, 차 이름과 연식, 들어온 경로(예: 카페). 로그 메모에 테스터 번호를 적으면 그 로그가 신청 정보와 이어져요.</dd>
+    <dt>모으는 것</dt><dd>메일 주소, 휴대폰 기종, 차 이름·세부 모델과 연식, 들어온 경로(예: 카페). 로그 메모에 테스터 번호를 적으면 그 로그가 신청 정보와 이어져요.</dd>
     <dt>보관하는 곳</dt><dd>Cloudflare 서버에 보관하고, 메일은 개발자의 메일 계정으로 보내요.</dd>
     <dt>보관 기간</dt><dd>베타 테스트가 끝나고 30일 안에 지워요. 미완료 신청과 인증·발송 기록은 하루 뒤, 취소한 신청은 바로 지워요.</dd>
     <dt>동의하지 않으면</dt><dd>동의하지 않아도 되지만, 연락할 수 없어서 참여할 수 없어요.</dd></dl></details>
@@ -130,7 +142,7 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
  <section class="card" id="end" tabindex="-1" hidden><h2 id="endT"></h2><p id="endP"></p><a class="btn" href="/#download">인증하고 앱 내려받기</a></section>
 
  <section class="card know"><h2>신청하기 전에</h2><ul>
-  <li><b>아직 시험 중이에요</b>실제로 확인한 차는 쏘렌토(MQ4 페이스리프트)와 갤럭시 S23 울트라뿐이에요. 다른 차에서는 안 될 수 있어요.</li>
+  <li><b>아직 시험 중이에요</b>차량 옵션과 휴대폰 설정에 따라 작동이 달라질 수 있어요.</li>
   <li><b>잠겼는지까지 보장하지는 못해요</b>떠나기 전에 등이 깜빡이거나 사이드미러가 접히는지 꼭 봐 주세요.</li>
   <li><b>잘된 날도, 안된 날도 알려 주세요</b>앱에서 ‘로그 보내기’를 누르고 한 줄만 적으면 돼요.</li>
   <li><a href="/">설치와 사용 안내 보기</a></li></ul></section>

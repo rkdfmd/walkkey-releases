@@ -15,9 +15,15 @@
  function fail(id,t){$(id).textContent=t;show(id,!!t)}
  function busy(b,t){if(t){b.dataset.t=b.textContent;b.textContent=t;b.disabled=true}else{b.textContent=b.dataset.t;b.disabled=false}}
  function post(path,d){return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(function(){throw{error:'인터넷 연결을 확인해 주세요.'}}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{error:j.error||'잠시 뒤에 다시 해 주세요.',why:j.why};return j})})}
+ var vehicles=[];
  var source='';try{source=(new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('src')||'').slice(0,40);sessionStorage.setItem('src',source)}catch(e){}
 
  function seats(){
+  if(S.vehicles&&!vehicles.length){
+   vehicles=S.vehicles;
+   Array.from(new Set(vehicles.map(function(v){return v.car}))).forEach(function(c){opt($('car'),c,c)});
+   opt($('car'),'x','목록에 없어요');$('car').disabled=false;
+  }
   $('seat').textContent={load:'자리를 확인하고 있어요',open:S.cap+'명 중 '+S.left+'자리 남았어요',wait:'자리가 찼어요. 대기 신청을 받아요',soon:'곧 신청을 받아요',closed:'지금은 모집하지 않아요',down:'신청 서버에 연결하지 못했어요'}[S.mode];
   show('bar',S.mode==='open'&&S.cap>0);if(S.cap)$('bar').firstChild.style.width=(S.cap-S.left)/S.cap*100+'%';
   $('notice').textContent=S.notice||'';show('notice',!!S.notice);
@@ -28,11 +34,30 @@
 
  function setPhone(p,box){phone=p&&p.ok?p.name:'';
   if(!p)say(box);else say(box,p.ok?'ok':'no2',p.ok?p.name+', 휴대폰 조건을 충족해요':p.name+'에서는 쓸 수 없어요',p.ok?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.');steps()}
+ function currentModel(){
+  return vehicles.find(function(v){return v.car===$('car').value&&v.code===$('variant').value});
+ }
+ function setModel(){
+  var v=currentModel(),other=$('car').value==='x',legacy=v&&v.lock==='legacy';
+  show('optionChecks',!!other||!!v&&!legacy);
+  $('year').length=1;$('keyType').value='';
+  var first=v?Number(v.start.slice(0,4)):2020,last=new Date().getFullYear()+1;
+  for(var y=Math.min(last,v&&v.end||last);y>=first;y--)opt($('year'),y,y+'년식');
+  if(other)say('modelR','','목록에 없는 차는 별도로 검토해요','차종 코드와 페이스리프트 여부를 함께 적어 주세요. 순정 자동 잠금을 쓰면 앱의 자동 잠금은 꺼 두세요.');
+  else if(!v)say('modelR');
+  else {
+   var title=v.name+' ('+v.code+')';
+   if(legacy)say('modelR','no2',title+' · 이번 베타 대상 제외','디지털 키 2(UWB)가 필요한 앱이에요. 차량명과 세대가 맞는지 확인해 주세요.');
+   else if(v.lock==='factory')say('modelR','factory',title+' · 순정 워크어웨이 락 기본','차량의 순정 잠금을 쓰면 앱의 ‘멀어지면 잠금’은 꺼 두세요. 디지털 키 2는 별도 사양이므로 아래에서 확인하세요.');
+   else say('modelR','',title+' · 옵션 확인','디지털 키 2(UWB)를 장착했는지 확인하세요. 차에 워크어웨이 락이 있으면 순정 잠금과 앱 잠금 중 하나만 사용하세요.');
+  }
+  vehicleChanged();
+ }
  function steps(){
   var on=S.mode==='open'||S.mode==='wait',typed=$('car').value==='x',car=typed?$('typed').value.trim():$('car').value,h=checked('hands');
   show('typedL',typed);if(done)return;
   show('shut',!on&&S.mode!=='load');
-  var key=$('keyType').value,w=checked('wallet'),ok=car&&$('year').value&&key==='dk2'&&h==='y'&&w==='y';
+  var v=currentModel(),key=$('keyType').value,w=checked('wallet'),ok=(typed||v&&v.lock!=='legacy')&&car&&$('year').value&&key==='dk2'&&h==='y'&&w==='y';
   show('keyChecks',key==='dk2');
   if(key==='dk1')say('carR','no2','디지털 키 1은 지원하지 않아요','이번 베타는 디지털 키 2 차량만 신청할 수 있어요.');
   else if(key==='touch')say('carR','no2','디지털 키 2 터치는 지원하지 않아요','차에 폰을 대야 하는 방식은 이번 베타에 참여할 수 없어요.');
@@ -41,6 +66,7 @@
   else if(key==='dk2'&&h==='n')say('carR','no2','주머니에 넣은 채 열려야 해요','휴대폰의 UWB 설정과 디지털 키 등록을 확인해 주세요.');
   else if(key==='dk2'&&w==='n')say('carR','no2','삼성월렛 알림 버튼이 필요해요','차 키 등록과 알림 설정을 확인한 뒤 다시 시도하세요.');
   else if(ok&&typed)say('carR','','차량 검토가 필요해요','목록에 없는 차는 대기로 접수하고 개발자가 확인해요.');
+  else if(ok&&v.lock==='factory')say('carR','factory','차량 조건 충족 · 순정 잠금 기본',phone?'순정 잠금을 유지할 경우 앱의 자동 잠금은 꺼 두세요.':'위에서 휴대폰도 확인해 주세요.');
   else if(ok)say('carR','ok','차량 신청 조건을 충족해요',phone?'실제 동작은 차량 옵션에 따라 달라질 수 있어요.':'위에서 휴대폰도 확인해 주세요.');
   else if(key==='dk2'&&h==='y'&&w==='y')say('carR','','차종과 연식을 선택해 주세요','');
   else say('carR');
@@ -56,7 +82,7 @@
    else if(/Android/.test(ua))say('auto','','휴대폰을 자동으로 알아내지 못했어요','아래에서 기종을 골라 주세요.')})}
 
  PHONES.forEach(function(g){var o=document.createElement('optgroup');o.label=g[0];g.slice(1).forEach(function(p){opt(o,'갤럭시 '+p[0],p[0])});$('phone').appendChild(o)});opt($('phone'),'x','목록에 없어요');
- for(var y=new Date().getFullYear()+1;y>=2020;y--)opt($('year'),y,y+'년식');
+
  function choose(){var v=$('phone').value,u=checked('uwb');show('uwbBox',v==='x');
   setPhone(v==='x'?(u?{name:'목록에 없는 기종',ok:u==='y'}:null):LIST.filter(function(p){return p.name===v})[0],'phoneR');
   if(v==='x'&&u)say('phoneR',u==='y'?'ok':'no2',u==='y'?'휴대폰 조건을 충족해요':'이 휴대폰에서는 쓸 수 없어요',u==='y'?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.')}
@@ -66,7 +92,17 @@
   document.querySelectorAll('[name=hands],[name=wallet]').forEach(function(r){r.checked=false});
   steps();
  }
- $('car').onchange=$('year').onchange=$('typed').oninput=$('keyType').onchange=vehicleChanged;
+ $('car').onchange=function(){
+  var c=$('car').value,variants=$('variant');
+  variants.length=1;
+  vehicles.filter(function(v){return v.car===c}).forEach(function(v){
+   var label=v.code+' · '+v.name+(v.code.endsWith(' PE')?' 페이스리프트':v.code==='NX5'?' 풀체인지':'');
+   opt(variants,v.code,label+' ('+v.start+')');
+  });
+  show('variantBox',variants.length>1);setModel();
+ };
+ $('variant').onchange=setModel;
+ $('year').onchange=$('typed').oninput=$('keyType').onchange=vehicleChanged;
  document.querySelectorAll('[name=hands],[name=wallet]').forEach(function(r){r.onchange=steps});
  function freeze(on){
   document.querySelectorAll('#c1 input,#c1 select,#other,#c2 input,#c2 select').forEach(function(el){el.disabled=on});
@@ -76,7 +112,7 @@
   if(!m||!$('email').checkValidity()){fail('e3','메일 주소를 다시 확인해 주세요.');return $('email').focus()}
   if(!$('safety').checked||!$('consent').checked)return fail('e3','두 가지 모두 읽고 표시해 주세요.');
   freeze(true);busy($('send'),'보내고 있어요');
-  post('apply',{phone:phone,car:$('car').value==='x'?$('typed').value:$('car').value,year:+$('year').value,hands:checked('hands')==='y',keyType:$('keyType').value,wallet:checked('wallet')==='y',email:m,safety:true,consent:true,website:$('website').value,source:source}).then(function(r){ticket=r.ticket;$('to').textContent=m;$('code').value='';fail('e4');steps();$('code').focus()},function(e){freeze(false);fail('e3',e.error);if(e.why==='closed')load()}).then(function(){busy($('send'))})};
+  post('apply',{phone:phone,variant:$('car').value==='x'?'other':$('variant').value,car:$('car').value==='x'?$('typed').value:$('car').value,year:+$('year').value,hands:checked('hands')==='y',keyType:$('keyType').value,wallet:checked('wallet')==='y',email:m,safety:true,consent:true,website:$('website').value,source:source}).then(function(r){ticket=r.ticket;$('to').textContent=m;$('code').value='';fail('e4');steps();$('code').focus()},function(e){freeze(false);fail('e3',e.error);if(e.why==='closed')load()}).then(function(){busy($('send'))})};
  $('again').onclick=function(){freeze(false);ticket='';steps();$('email').focus()};
  $('conf').onsubmit=function(ev){ev.preventDefault();fail('e4');var c=$('code').value.replace(/\D/g,'');if(c.length!==6)return fail('e4','6자리 숫자를 적어 주세요.');
   busy($('done'),'확인하고 있어요');
