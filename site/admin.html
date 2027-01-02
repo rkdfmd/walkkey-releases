@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15142a">
+<title>관리자 로그인 · 워크인아웃록</title>
+<link rel="icon" href="/icon-s.png">
+<script src="/download.js?v=044" defer></script>
+<script src="/admin.js?v=044" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 0,#473568,transparent 55%),#15142a;color:#fff4e4;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;padding:24px 16px}
+main{max-width:460px;width:100%}a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;margin:0 0 22px 6px}
+img{border-radius:10px}section{border:1px solid #514969;background:#23223f;border-radius:28px;padding:clamp(20px,5vw,34px)}
+h1{margin:0 0 12px;font-size:28px}p{color:#d6d1e8;margin:10px 0 20px}
+input,button{width:100%;font:inherit;border-radius:16px;padding:14px;margin-top:10px}
+input{background:#15142a;color:#fff4e4;border:1px solid #8e82b2}
+button{background:#ffb05c;color:#27162e;font-weight:700;cursor:pointer;border:none}button:disabled{opacity:.6}
+button.alt{background:none;color:#e7dcf8}#pair{display:block;text-align:center;letter-spacing:.12em;background:#15142a;border-radius:16px;padding:12px;font-size:26px;color:#ffb05c}
+#status:empty{display:none}#status{color:#ffceac;margin:14px 0 0}
+</style>
+</head>
+<body><main><a href="/"><img src="/icon-s.png" width="36" height="36" alt="">워크인아웃록</a>
+<section>
+<h1 id="title">관리자 로그인</h1>
+<form id="ask">
+<p>관리자 메일로 일회용 로그인 코드를 보내요.</p>
+<label for="email">관리자 이메일</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="200" required>
+<button>인증코드 받기</button>
+</form>
+<form id="login" hidden>
+<p>등록된 관리자 주소로 받은 코드를 30분 안에 입력하세요.</p>
+<label for="otp">로그인 인증코드</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="숫자 6자리" required>
+<button>로그인</button><button type="button" class="alt" id="reset">메일 변경 또는 다시 받기</button>
+</form>
+<div id="panel" hidden>
+<p>앱의 설정 → 인증코드 등록하기에서 관리자 이메일과 아래 코드를 입력하세요.</p>
+<strong>앱 등록 코드</strong><strong id="pair"></strong>
+<p>등록 코드는 10분간 한 번 쓸 수 있어요. 다시 필요하면 새로 로그인하세요. 관리자 로그인은 30분간 유지돼요.</p>
+<button id="apk">앱 내려받기</button><button class="alt" id="logout">로그아웃</button>
+</div>
+<p id="status" role="status"></p>
+</section></main></body></html>

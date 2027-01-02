@@ -11,7 +11,8 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="car.avif" as="image" type="image/avif" fetchpriority="high">
-<script src="app.js?v=tester3" defer></script>
+<script src="download.js?v=044" defer></script>
+<script src="app.js?v=044" defer></script>
 <style>
 @font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--indigo:#4a5bcb;--lilac:#e7dcf8;--ink:#2a1630}
@@ -225,8 +226,8 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 #download .btn:disabled{opacity:.7;cursor:wait}
 #download input{background:var(--night);border:2px solid #7d78a8;border-radius:16px;color:var(--cream);padding:12px}
 #download #dlError{color:#ffb3a5}
+#download #testerEmail{margin-bottom:16px}
 #download #testerCode{text-transform:uppercase}
-#download #dlReset,#download #dlSwitch{color:var(--apricot);background:none;border:0;padding:12px 0 0;text-decoration:underline;font:inherit;cursor:pointer}
 #download #dlInfo{margin-top:10px}
 @media(max-width:760px){#download{grid-template-columns:1fr}}
 </style>
@@ -323,26 +324,21 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
  <p class="lead">Play 스토어에 없는 앱이라 파일로 설치해요. 휴대폰에서 이 페이지를 열고 따라 하세요.</p>
  <div id="download" role="region" aria-labelledby="dlTitle">
   <div><h3 id="dlTitle">앱 내려받기</h3>
-   <p>베타 확정 메일에 있는 테스터 코드 6자리를 입력하세요. 이전 메일의 ‘테스터 번호’도 그대로 사용할 수 있어요.</p>
+   <p>신청한 이메일과 베타 확정 메일의 코드 6자리를 입력하세요. 이전 메일의 ‘테스터 번호’도 그대로 사용할 수 있어요.</p>
    <a href="/beta">베타 참여 신청하기</a>
   </div>
   <div>
    <form id="dlTester">
-    <label for="testerCode">테스터 코드</label>
+    <label for="testerEmail">신청 이메일</label>
+    <input id="testerEmail" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required>
+    <label for="testerCode">베타 확정 코드</label>
     <input id="testerCode" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="확정 메일의 영문·숫자 6자리" required>
     <button class="btn" id="testerStart">앱 내려받기</button>
    </form>
-   <form id="dlAsk" hidden><label for="dlEmail">관리자 메일 주소</label>
-    <input id="dlEmail" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required>
-    <button class="btn" id="dlSend">인증코드 받기</button></form>
-   <form id="dlGet" hidden><label for="dlCode">다운로드 인증코드</label>
-    <input id="dlCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="숫자 6자리" required>
-    <button class="btn" id="dlStart">인증하고 내려받기</button>
-    <button type="button" id="dlReset">메일 변경 또는 코드 다시 받기</button></form>
    <p id="dlInfo" role="status"></p><p id="dlError" role="alert"></p>
-   <button type="button" id="dlSwitch">관리자 메일로 인증하기</button>
   </div>
  </div>
+ <p class="lead"><strong>설치 후 설정 → 인증코드 등록하기</strong><br>내려받을 때 쓴 이메일과 확정 코드를 입력하세요. 등록 전에는 차량 감지와 자동 잠금·해제가 꺼져 있어요. 기존 사용자도 업데이트 후 등록하고 홈에서 감지 상태를 확인하세요.</p>
  <ol class="tickets">
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>테스터 코드로 파일을 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
@@ -421,7 +417,7 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 <section id="faq"><div class="w">
  <h2>잘 안 될 때</h2>
  <p class="lead">먼저 홈에서 감지가 켜져 있는지, ‘내 차’의 다섯 가지가 모두 끝났는지 보세요.</p>
- <div class="qa"><div><details open><summary>멀어져도 잠기지 않아요</summary><p>‘멀어지면 잠금’이 켜져 있는지 보세요. 차에 타서 차 블루투스가 연결됐다가 내려야 내린 것으로 알아요. 시동을 끈 뒤에도 차 블루투스가 이어져 있으면 끊길 때까지 기다려요. 월렛 차량 알림이 꺼져 있어도 잠글 수 없으니, 폰의 알림 설정에서 삼성월렛과 ‘삼성 디지털 키’ 알림이 켜져 있는지 확인하세요.</p></details><details><summary>차 앞에 와도 늦게 열려요</summary><p>해제 지점을 ‘더 멀리’로 두세 번 옮겨 보세요. 폰이 가방 깊숙이 있거나 몸에 가리면 늦어져요. 잠그고 바로 돌아올 때는 다시 열리는 것을 막으려고 문 앞까지 와야 열려요.</p></details><details><summary>차에 안 갔는데 열렸어요</summary><p>바로 ‘다가오면 해제’를 끄고 차를 잠그세요. 해제 지점을 ‘더 가까이’로 옮긴 뒤에 다시 켜 보고, 그래도 열리면 잠금만 쓰세요. 로그도 보내 주시면 원인을 찾을 수 있어요.</p></details><details><summary>트렁크에 갔는데 잠겼어요</summary><p>빠른 잠금을 켜면 생길 수 있어요. 짐을 자주 꺼내면 끄거나, 짐을 옮기기 전에 ‘잠깐 쉬기’를 누르세요.</p></details></div><div><details><summary>어떤 차에서 쓸 수 있나요?</summary><p>월렛 차량 알림에 ‘잠금’과 ‘잠금 해제’ 버튼이 나오는 차여야 해요. 디지털 키 2(UWB) 장착 여부는 세대와 옵션에 따라 달라요. <a href="/beta#c2">차종 코드와 페이스리프트 여부로 확인하세요.</a></p></details><details><summary>차가 두 대예요</summary><p>‘내 차’의 ‘차량 추가’로 넣으세요. 거리 신호와 잠금 지점은 차마다 따로예요. 새 차 옆에서 거리 신호를 한 번 골라 두면, 그 차 문을 열 때 저절로 바뀌어요.</p></details><details><summary>폰을 잃어버렸어요</summary><p>누가 폰을 들고 차에 가면 문이 열릴 수 있어요. 삼성월렛이나 자동차 회사 앱의 안내대로 디지털 키부터 정지하세요.</p></details><details><summary>내 정보가 밖으로 나가나요?</summary><p>기록은 폰에만 남고, ‘로그 보내기’를 눌렀을 때만 개발자에게 가요. 폰 기종과 시스템 버전, 앱 설정과 최근 기록이 함께 가고, 차량번호와 전화번호, 기기 이름은 가려요. 받은 로그는 90일 뒤에 지워요.</p></details></div></div>
+ <div class="qa"><div><details open><summary>멀어져도 잠기지 않아요</summary><p>‘멀어지면 잠금’이 켜져 있는지 보세요. 차에 타서 차 블루투스가 연결됐다가 내려야 내린 것으로 알아요. 시동을 끈 뒤에도 차 블루투스가 이어져 있으면 끊길 때까지 기다려요. 월렛 차량 알림이 꺼져 있어도 잠글 수 없으니, 폰의 알림 설정에서 삼성월렛과 ‘삼성 디지털 키’ 알림이 켜져 있는지 확인하세요.</p></details><details><summary>차 앞에 와도 늦게 열려요</summary><p>해제 지점을 ‘더 멀리’로 두세 번 옮겨 보세요. 폰이 가방 깊숙이 있거나 몸에 가리면 늦어져요. 잠그고 바로 돌아올 때는 다시 열리는 것을 막으려고 문 앞까지 와야 열려요.</p></details><details><summary>차에 안 갔는데 열렸어요</summary><p>바로 ‘다가오면 해제’를 끄고 차를 잠그세요. 해제 지점을 ‘더 가까이’로 옮긴 뒤에 다시 켜 보고, 그래도 열리면 잠금만 쓰세요. 로그도 보내 주시면 원인을 찾을 수 있어요.</p></details><details><summary>트렁크에 갔는데 잠겼어요</summary><p>빠른 잠금을 켜면 생길 수 있어요. 짐을 자주 꺼내면 끄거나, 짐을 옮기기 전에 ‘잠깐 쉬기’를 누르세요.</p></details></div><div><details><summary>어떤 차에서 쓸 수 있나요?</summary><p>월렛 차량 알림에 ‘잠금’과 ‘잠금 해제’ 버튼이 나오는 차여야 해요. 디지털 키 2(UWB) 장착 여부는 세대와 옵션에 따라 달라요. <a href="/beta#c2">차종 코드와 페이스리프트 여부로 확인하세요.</a></p></details><details><summary>차가 두 대예요</summary><p>‘내 차’의 ‘차량 추가’로 넣으세요. 거리 신호와 잠금 지점은 차마다 따로예요. 새 차 옆에서 거리 신호를 한 번 골라 두면, 그 차 문을 열 때 저절로 바뀌어요.</p></details><details><summary>폰을 잃어버렸어요</summary><p>누가 폰을 들고 차에 가면 문이 열릴 수 있어요. 삼성월렛이나 자동차 회사 앱의 안내대로 디지털 키부터 정지하세요.</p></details><details><summary>내 정보가 밖으로 나가나요?</summary><p>등록 여부를 확인할 때 서버에 접속해요. ‘로그 보내기’를 눌렀을 때만 등록 이메일, 신청 기종과 차종·연식, 현재 기종과 안드로이드 버전이 기록에 연결돼요. 보낸 로그는 90일 뒤 지워요. 폰 기종과 시스템 버전, 앱 설정과 최근 기록이 함께 가고, 차량번호와 전화번호, 기기 이름은 가려요. 받은 로그는 90일 뒤에 지워요.</p></details></div></div>
 </div></section>
 
 <section id="log"><div class="w two">
