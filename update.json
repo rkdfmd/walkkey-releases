@@ -1,7 +1,7 @@
 {
-  "versionCode": 46,
-  "versionName": "0.3.43",
-  "notes": "• 오래 걸어오면서 차 신호가 뚜렷하게 강해지면 문을 조금 더 일찍 열어요",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.43.apk",
-  "sha256": "9527ca70f2b53b040acf185af451df8ccea10ecccf9d35e6fe99b95b45cc0770"
+  "versionCode": 47,
+  "versionName": "0.3.44",
+  "notes": "• 업데이트 후 설정에서 신청 이메일과 베타 확정 코드를 등록해야 차량 감지를 사용할 수 있어요.\n• 로그를 보낼 때 신청 정보와 휴대폰·차량 정보를 자동으로 연결해요.",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.44.apk",
+  "sha256": "5dbb921c8d5dd42deffcb02e4471f172b64916215175677f58066b1a58091ee6"
 }
