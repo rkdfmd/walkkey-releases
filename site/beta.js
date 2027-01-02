@@ -118,7 +118,7 @@
   busy($('done'),'확인하고 있어요');
   post('confirm',{ticket:ticket,code:c}).then(function(r){done=true;['c1','c2','c3','c4'].forEach(function(i){show(i,false)});
    $('endT').textContent=r.result==='tester'?'베타 테스터로 확정됐어요':'대기 신청이 됐어요';
-   $('endP').textContent=r.result==='tester'?'테스터 번호와 앱 받는 링크를 메일로 보냈어요. 몇 분 안에 안 오면 스팸함을 봐 주세요.':r.review?'차를 확인한 뒤 메일로 알려 드려요.':'자리가 나면 신청한 순서대로 메일로 알려 드려요.';
+   $('endP').textContent=r.result==='tester'?'확정 메일의 테스터 코드 6자리를 입력하면 바로 내려받을 수 있어요. 메일이 안 보이면 스팸함을 확인하세요.':r.review?'차를 확인한 뒤 메일로 알려 드려요.':'자리가 나면 신청한 순서대로 메일로 알려 드려요.';
    $('end').querySelector('a').hidden=r.result!=='tester';show('end',true);$('end').focus();$('end').scrollIntoView({block:'center'});load()},function(e){fail('e4',e.error);if(e.why==='closed')load()}).then(function(){busy($('done'))})};
 
  $('cancelGo').onsubmit=function(ev){ev.preventDefault();fail('e5');var m=$('cancelEmail').value.trim();if(!m||!$('cancelEmail').checkValidity())return fail('e5','메일 주소를 다시 확인해 주세요.');

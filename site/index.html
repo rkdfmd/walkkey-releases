@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="car.avif" as="image" type="image/avif" fetchpriority="high">
-<script src="app.js?v=auth1" defer></script>
+<script src="app.js?v=tester3" defer></script>
 <style>
 @font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--indigo:#4a5bcb;--lilac:#e7dcf8;--ink:#2a1630}
@@ -225,7 +225,8 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 #download .btn:disabled{opacity:.7;cursor:wait}
 #download input{background:var(--night);border:2px solid #7d78a8;border-radius:16px;color:var(--cream);padding:12px}
 #download #dlError{color:#ffb3a5}
-#download #dlReset{color:var(--apricot);background:none;border:0;padding:12px 0 0;text-decoration:underline;font:inherit;cursor:pointer}
+#download #testerCode{text-transform:uppercase}
+#download #dlReset,#download #dlSwitch{color:var(--apricot);background:none;border:0;padding:12px 0 0;text-decoration:underline;font:inherit;cursor:pointer}
 #download #dlInfo{margin-top:10px}
 @media(max-width:760px){#download{grid-template-columns:1fr}}
 </style>
@@ -322,11 +323,16 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
  <p class="lead">Play 스토어에 없는 앱이라 파일로 설치해요. 휴대폰에서 이 페이지를 열고 따라 하세요.</p>
  <div id="download" role="region" aria-labelledby="dlTitle">
   <div><h3 id="dlTitle">앱 내려받기</h3>
-   <p>관리자와 확정된 베타 테스터만 받을 수 있어요. 등록된 메일로 다운로드 전용 코드를 받아 주세요. 테스터 번호나 신청 확인 번호는 사용할 수 없어요.</p>
+   <p>베타 확정 메일에 있는 테스터 코드 6자리를 입력하세요. 이전 메일의 ‘테스터 번호’도 그대로 사용할 수 있어요.</p>
    <a href="/beta">베타 참여 신청하기</a>
   </div>
   <div>
-   <form id="dlAsk"><label for="dlEmail">등록한 메일 주소</label>
+   <form id="dlTester">
+    <label for="testerCode">테스터 코드</label>
+    <input id="testerCode" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="확정 메일의 영문·숫자 6자리" required>
+    <button class="btn" id="testerStart">앱 내려받기</button>
+   </form>
+   <form id="dlAsk" hidden><label for="dlEmail">관리자 메일 주소</label>
     <input id="dlEmail" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required>
     <button class="btn" id="dlSend">인증코드 받기</button></form>
    <form id="dlGet" hidden><label for="dlCode">다운로드 인증코드</label>
@@ -334,11 +340,12 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
     <button class="btn" id="dlStart">인증하고 내려받기</button>
     <button type="button" id="dlReset">메일 변경 또는 코드 다시 받기</button></form>
    <p id="dlInfo" role="status"></p><p id="dlError" role="alert"></p>
+   <button type="button" id="dlSwitch">관리자 메일로 인증하기</button>
   </div>
  </div>
  <ol class="tickets">
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
-  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>메일 인증 후 파일을 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>테스터 코드로 파일을 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></i><h3>설치 누르기</h3><p>이미 쓰고 있다면 지우지 말고 그 위에 설치하세요. 차와 설정이 그대로 남아요.</p></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i><h3>자동 차단 다시 켜기</h3><p>설치를 마쳤으면 되돌려 놓으세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
  </ol>

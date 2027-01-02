@@ -37,40 +37,53 @@
   var h=$('newsT');h.textContent=u.versionName+'에서 바뀐 것';
   var l=$('news');String(u.notes||'').split('\n').forEach(function(x){x=x.replace(/^•\s*/,'').trim();if(x){var i=document.createElement('li');i.textContent=x;l.appendChild(i)}});h.hidden=l.hidden=!l.children.length;
  }).catch(function(){});
- var ticket='';
+ var ticket='',admin=false;
  function mode(t,info){
   ticket=t;
-  $('dlGet').hidden=!t;$('dlAsk').hidden=!!t;
+  $('dlTester').hidden=admin;
+  $('dlGet').hidden=!admin||!t;$('dlAsk').hidden=!admin||!!t;
+  $('dlSwitch').textContent=admin?'테스터 코드로 내려받기':'관리자 메일로 인증하기';
   $('dlInfo').textContent=info;$('dlError').textContent='';
  }
+ $('dlSwitch').onclick=function(){
+  admin=!admin;mode('','');
+  $('dlCode').value=$('testerCode').value='';
+  $(admin?'dlEmail':'testerCode').focus();
+ };
  $('dlReset').onclick=function(){mode('','');$('dlEmail').focus()};
  async function submit(ev){
   ev.preventDefault();
-  var ask=ev.target.id==='dlAsk',button=$(ask?'dlSend':'dlStart'),title=button.textContent;
-  if(button.disabled)return;
-  button.disabled=$('dlReset').disabled=true;button.textContent=ask?'요청 중…':'파일 확인 중…';
-  $('dlError').textContent='';
+  var tester=ev.target.id==='dlTester',ask=ev.target.id==='dlAsk';
+  var button=$(tester?'testerStart':ask?'dlSend':'dlStart'),title=button.textContent;
+  if(button.disabled||ev.target.hidden)return;
+  $('dlError').textContent='';$('dlInfo').textContent='';
+  var code=$('testerCode').value.trim();
+  if(tester&&!/^[a-zA-Z0-9]{6}$/.test(code)){
+   $('dlError').textContent='확정 메일의 테스터 코드 6자리를 입력해 주세요.';return;
+  }
+  button.disabled=$('dlSwitch').disabled=$('dlReset').disabled=true;button.textContent=ask?'요청 중…':'파일 확인 중…';
   try{
-   var data=ask?{email:$('dlEmail').value.trim()}:{ticket:ticket,code:$('dlCode').value};
+   var data=tester?{testerCode:code}:ask?{email:$('dlEmail').value.trim()}:{ticket:ticket,code:$('dlCode').value};
    var r=await fetch(B+(ask?'download-request':'download'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    if(!r.ok){
     var e=await r.json();
-    if(e.why==='expired'||r.status>=500||r.status===403)mode('','');
+    if(!tester&&(e.why==='expired'||r.status>=500||r.status===403))mode('','');
     $('dlError').textContent=e.error||'잠시 뒤 다시 시도해 주세요.';return;
    }
    if(ask){
-    mode((await r.json()).ticket,'등록된 관리자 또는 확정된 테스터라면 메일이 도착해요. 30분 안에 한 번만 쓸 수 있어요.');
+    mode((await r.json()).ticket,'관리자 주소로 발송한 코드는 30분 안에 한 번만 쓸 수 있어요.');
     $('dlCode').value='';$('dlCode').focus();return;
    }
    var file=await r.blob(),digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
    var sum=Array.from(new Uint8Array(digest),function(b){return b.toString(16).padStart(2,'0')}).join('');
-   if(sum!==r.headers.get('x-apk-sha256')){mode('','');$('dlError').textContent='파일 검증에 실패해 저장하지 않았어요. 다시 인증해 주세요.';return}
+   if(sum!==r.headers.get('x-apk-sha256')){mode('','');$('dlError').textContent='파일 검증에 실패해 저장하지 않았어요. 다시 시도해 주세요.';return}
    var a=document.createElement('a'),name=/walkinoutlock-\d+\.\d+\.\d+\.apk/.exec(r.headers.get('content-disposition')||'');
    a.href=URL.createObjectURL(file);a.download=name?name[0]:'walkinoutlock.apk';
    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+   $('testerCode').value=$('dlCode').value='';
    mode('','다운로드를 시작했어요. 내 파일 → 다운로드에서 확인하세요.');
-  }catch(e){mode('','');$('dlError').textContent='연결을 확인한 뒤 인증코드를 다시 받아 주세요.'}
-  finally{button.disabled=$('dlReset').disabled=false;button.textContent=title}
+  }catch(e){mode('','');$('dlError').textContent='연결을 확인한 뒤 다시 시도해 주세요.'}
+  finally{button.disabled=$('dlSwitch').disabled=$('dlReset').disabled=false;button.textContent=title}
  }
- $('dlAsk').onsubmit=$('dlGet').onsubmit=submit;
+ $('dlTester').onsubmit=$('dlAsk').onsubmit=$('dlGet').onsubmit=submit;
 })();
