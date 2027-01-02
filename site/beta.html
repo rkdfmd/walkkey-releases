@@ -24,15 +24,16 @@ h1{font-size:clamp(38px,5.4vw,62px);line-height:1.12}h2{font-size:28px}
 p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}a{color:var(--apricot);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:8px}
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.sky{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#5a3a86,#c25a86 38%,#ff9a6b 70%,#ffc27a);padding:clamp(22px,4vw,52px) clamp(20px,4vw,60px) 0}
-.pin{position:sticky;top:clamp(22px,4vw,52px);min-height:min(760px,calc(100vh - 60px));display:flex;flex-direction:column}
-.sky::before{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#2d2650,#15142a);z-index:-1}
+.sky{position:relative;overflow:clip;background:linear-gradient(#5a3a86,#c25a86 38%,#ff9a6b 70%,#ffc27a);padding:clamp(22px,4vw,52px) clamp(20px,4vw,60px) 0}
+.pin{position:sticky;top:clamp(22px,4vw,52px);min-height:min(900px,calc(100vh - 2*clamp(22px,4vw,52px)));display:flex;flex-direction:column}
 .brand{display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(22px,5vw,60px);font-size:21px;color:var(--cream);text-decoration:none}.brand img{border-radius:12px}
 .big{font-size:19px;max-width:25em;margin:18px 0 22px;text-shadow:0 1px 10px #2a163088}
 .seat{align-self:flex-start;background:#1d1a3f;border-radius:26px;padding:16px 22px;max-width:100%}.seat b{display:block;font-size:24px}
 .bar{height:12px;border-radius:6px;background:#ffffff2b;margin-top:10px;width:240px;max-width:100%;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--apricot);width:0}
 .seat p{font-size:15px;margin-top:8px;max-width:24em}
-.car{margin-top:auto;padding-top:26px;max-width:540px;width:100%;filter:drop-shadow(0 16px 10px #0b0a1988)}
+.lot{margin:auto -6px 0;padding-top:26px;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));row-gap:12px;max-width:680px}
+.lot li{grid-column:span 5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 5px;font-size:15px;line-height:1.3;font-weight:700;color:var(--ink);text-align:center;white-space:nowrap}.lot li:nth-child(-n+5){grid-column:span 4}
+.lot img{width:100%;margin-bottom:5px;filter:drop-shadow(0 6px 5px #0b0a1977)}
 main{padding:clamp(28px,4vw,56px) clamp(20px,4vw,60px) 60px;display:grid;gap:18px;align-content:start;max-width:760px}
 .card{background:var(--asphalt);border-radius:32px;padding:28px 28px 30px;scroll-margin-top:16px}
 .no{display:flex;gap:14px;align-items:center;margin-bottom:10px}.no i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--apricot);color:var(--ink);display:grid;place-items:center;font:400 23px/1 "Walkinout Sign",sans-serif}
@@ -56,9 +57,11 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
 #end{background:var(--lilac);color:var(--ink)}#end>p{color:inherit;margin-top:10px}
 #cancel>summary{font-weight:700;padding:0;color:var(--cream)}#cancel{margin:0}#cancel p{color:var(--haze);margin-top:10px}
 .hp{position:absolute;left:-9999px}
-@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.pin{position:static;min-height:0}.car{max-width:380px;margin-inline:auto}.sky{padding-bottom:16px}main{max-width:680px;width:100%;margin-inline:auto}}
-@media(max-width:480px){.card{padding:24px 20px 26px;border-radius:28px}h2{font-size:25px}}
+@media(min-width:901px) and (max-height:840px){.sky{padding-top:24px}.pin{top:24px;min-height:calc(100vh - 48px)}.brand{margin-bottom:20px}h1{font-size:40px}h1 br{display:none}.big{margin:10px 0 16px}.lot{padding-top:14px;row-gap:8px;max-width:calc(100vh - 200px)}}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.pin{position:static;min-height:0}.lot{margin-inline:auto}.sky{padding-bottom:26px}main{max-width:680px;width:100%;margin-inline:auto}}
+@media(max-width:480px){.lot{grid-template-columns:repeat(12,minmax(0,1fr));margin-inline:-8px}.lot li{grid-column:span 4;padding:0 4px}.lot li:nth-child(-n+5){grid-column:span 4}.lot li:nth-child(-n+4){grid-column:span 3}.card{padding:24px 20px 26px;border-radius:28px}h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.credit{margin:0 8px;font-size:14px;color:var(--haze)}
 .modelHelp{color:var(--haze);font-size:15px;margin-top:8px}
 #modelR b{margin-bottom:6px}
 #modelR.factory{background:var(--lilac);color:var(--ink)}
@@ -69,10 +72,10 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
 <div class="page">
 <header class="sky"><div class="pin">
  <a class="brand sign" href="/"><img src="icon-s.png" alt="" width="44" height="44">워크인아웃록</a>
- <h1>베타 테스터를<br>찾아요</h1>
+ <h1>베타 테스터를 <br>찾아요</h1>
  <p class="big">걸어가면 잠그고 돌아오면 여는 갤럭시 앱이에요. 내 차에서 써 보고 어땠는지 알려 주세요.</p>
  <div class="seat" aria-live="polite"><b class="sign" id="seat">자리를 확인하고 있어요</b><div class="bar" id="bar" hidden><i></i></div><p id="notice" hidden></p></div>
- <picture><source srcset="car.avif" type="image/avif"><img class="car" src="car.webp" width="1100" height="515" alt=""></picture>
+ <ul class="lot" aria-label="신청할 수 있는 차종"><li><picture><source srcset="c-carnival.avif" type="image/avif"><img src="c-carnival.webp" width="400" height="258" alt=""></picture>카니발</li><li><picture><source srcset="c-gv80.avif" type="image/avif"><img src="c-gv80.webp" width="400" height="234" alt=""></picture>GV80</li><li><picture><source srcset="c-santafe.avif" type="image/avif"><img src="c-santafe.webp" width="400" height="224" alt=""></picture>싼타페</li><li><picture><source srcset="c-tucson.avif" type="image/avif"><img src="c-tucson.webp" width="400" height="207" alt=""></picture>투싼</li><li><picture><source srcset="c-gv70.avif" type="image/avif"><img src="c-gv70.webp" width="400" height="206" alt=""></picture>GV70</li><li><picture><source srcset="c-g90.avif" type="image/avif"><img src="c-g90.webp" width="400" height="208" alt=""></picture>G90</li><li><picture><source srcset="c-g80.avif" type="image/avif"><img src="c-g80.webp" width="400" height="217" alt=""></picture>G80</li><li><picture><source srcset="c-sonata.avif" type="image/avif"><img src="c-sonata.webp" width="400" height="191" alt=""></picture>쏘나타</li><li><picture><source srcset="c-k8.avif" type="image/avif"><img src="c-k8.webp" width="400" height="194" alt=""></picture>K8</li><li><picture><source srcset="c-k5.avif" type="image/avif"><img src="c-k5.webp" width="400" height="209" alt=""></picture>K5</li><li><picture><source srcset="c-gv60.avif" type="image/avif"><img src="c-gv60.webp" width="400" height="207" alt=""></picture>GV60</li><li><picture><source srcset="c-sportage.avif" type="image/avif"><img src="c-sportage.webp" width="400" height="208" alt=""></picture>스포티지</li><li><picture><source srcset="c-sorento.avif" type="image/avif"><img src="c-sorento.webp" width="400" height="187" alt=""></picture>쏘렌토</li></ul>
 </div></header>
 
 <main>
@@ -107,7 +110,7 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
   </div>
   </div>
   <div class="r" id="carR" role="status" hidden><b></b><span></span></div>
-  <details><summary>순정 워크어웨이 락이 있는 차량</summary><p>더 뉴 싼타페(MX5 PE)와 디 올 뉴 투싼(NX5)은 차에서 멀어지면 문을 잠그는 기능이 기본이에요. 순정 잠금을 쓰면 앱의 ‘멀어지면 잠금’을 꺼 두세요. 디지털 키 2 장착 여부는 별도로 확인하세요.</p></details>
+  <details><summary>순정 워크어웨이 락이 있는 차량</summary><p>더 뉴 싼타페(MX5 PE)와 디 올 뉴 투싼(NX5)은 차에서 멀어지면 문을 잠그는 기능이 기본이에요. 그랜저(GN7), 아이오닉 5(2024년 3월 이후), EV6(2024년 5월 이후), EV9, GV60(2025년 3월 이후), 팰리세이드(LX3)에도 순정 자동 잠금이 있어서 차종 목록에 넣지 않았어요. 순정 잠금을 쓰면 앱의 ‘멀어지면 잠금’을 꺼 두세요. 디지털 키 2 장착 여부는 별도로 확인하세요.</p></details>
   <details><summary>디지털 키 1과 디지털 키 2 터치 차량</summary><p>이번 베타는 디지털 키 2(UWB)와 삼성월렛 차량 알림의 잠금·해제 버튼이 필요해요. 디지털 키 1과 디지털 키 2 터치는 지원하지 않아요.</p></details>
  </section>
 
@@ -153,6 +156,8 @@ dl{font-size:16px;color:var(--haze)}dt{font-weight:700;color:var(--cream);margin
   <form id="cancelConf" novalidate hidden><label class="f" for="cancelCode">확인 번호</label><input type="text" id="cancelCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn sub" id="cancelDone">신청 취소하기</button></form>
   <p class="err" id="e5" role="alert" hidden></p>
  </details>
+
+ <details class="credit"><summary>차량 사진 출처</summary><p>쏘렌토, 스포티지: 기아 제품 이미지(저작권은 기아). 싼타페: Elise240SX, 투싼: Alexander-93, 카니발·K8·쏘나타·GV80·G80·GV70: Damian B Oh, G90: Benespit / Wikimedia Commons / <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. K5, GV60: HJUdall / Wikimedia Commons / CC0. 배경을 지우고 크기를 바꿨으며 싼타페는 스티커를, 투싼은 번호판 글자와 차체 색을 고쳤어요. 원본 링크는 <a href="https://github.com/rkdfmd/walkkey-releases#사진-출처" rel="noopener">사진 출처</a>에 있어요.</p></details>
 </main>
 </div>
 </body>

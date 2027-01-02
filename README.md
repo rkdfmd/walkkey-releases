@@ -19,8 +19,17 @@
 - 쏘렌토, 스포티지: 기아 제품 이미지입니다. 저작권은 기아에 있습니다.
 - 싼타페: [Elise240SX / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Hybrid_Preferred_in_White_Cream,_front_left,_2024-06-30.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - 투싼: [Alexander-93 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4,_SWB)_Facelift_IMG_2344.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 카니발: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kia_Carnival_Hybrid_KA4_PE_HEV_Snow_White_Pearl_%285%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- K5: [HJUdall / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:25_Kia_K5_EX.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- K8: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kia_K8_1.6T_Hybrid_GL3_HEV_PE_Ivory_Silver_%286%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 쏘나타: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hyundai_Sonata_DN8_PE_Abyss_Black_Pearl_%2822%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- G90: [Benespit / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:0_Genesis_G90%28RS4%29_1.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- GV80: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Genesis_GV80_3.5T_AWD_JX1_PE_Storr_Green_%2831%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- G80: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Genesis_G80_3.5T_AWD_RG3_PE_Makalu_Gray_%285%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- GV70: [Damian B Oh / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Genesis_GV70_JK1_PE_Savile_Silver_%281%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- GV60: [HJUdall / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:23_Genesis_GV60_Performance_%289%29.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-배경을 지우고 크기를 바꿨습니다. 싼타페는 스티커를 지웠고, 투싼은 번호판 글자를 지우고 차체를 붉게 칠했습니다. 수정한 두 사진도 같은 라이선스를 따릅니다.
+배경을 지우고 크기를 바꿨습니다. 스포티지 울프 그레이는 차체 색을 바꿨습니다. 싼타페는 스티커를 지웠고, 투싼은 번호판 글자를 지우고 차체를 붉게 칠했습니다. CC BY-SA 사진을 고친 것도 같은 라이선스를 따릅니다.
 
 ## 글꼴
 

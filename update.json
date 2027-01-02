@@ -1,7 +1,7 @@
 {
-  "versionCode": 47,
-  "versionName": "0.3.44",
-  "notes": "• 업데이트 후 설정에서 신청 이메일과 베타 확정 코드를 등록해야 차량 감지를 사용할 수 있어요.\n• 로그를 보낼 때 신청 정보와 휴대폰·차량 정보를 자동으로 연결해요.",
-  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.44.apk",
-  "sha256": "5dbb921c8d5dd42deffcb02e4471f172b64916215175677f58066b1a58091ee6"
+  "versionCode": 48,
+  "versionName": "0.3.45",
+  "notes": "• 내 차에 카니발, K5, K8, 쏘나타, G90, GV80, G80, GV70, GV60을 추가했어요\n• 스포티지 사진에 울프 그레이를 넣었어요. 내 차에서 ⋯를 누르고 ‘사진 바꾸기’로 골라 주세요",
+  "url": "https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkinoutlock-0.3.45.apk",
+  "sha256": "d83363aab0b415538781f2ec49c667e715ecb1788973cd3536a5451b1863bce3"
 }
