@@ -1,14 +1,12 @@
 (function(){
  const $=id=>document.getElementById(id);
- let ticket='',session=null,timer,hideTimer;
+ let token='',timer;
  function page(name){
-  ['ask','login','panel'].forEach(id=>$(id).hidden=id!==name);
+  ['login','panel'].forEach(id=>$(id).hidden=id!==name);
   $('title').textContent=name==='panel'?'관리자 전용':'관리자 로그인';
-  $('status').textContent='';$('otp').value='';
+  $('status').textContent='';$('code').value='';
  }
- function clear(){
-  clearTimeout(timer);clearTimeout(hideTimer);session=null;ticket='';$('pair').textContent='';page('ask');
- }
+ function clear(){clearTimeout(timer);token='';page('login')}
  async function post(path,data){
   const r=await fetch('https://walkinoutlock-beta.adh52.workers.dev/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const body=await r.json();
@@ -24,17 +22,11 @@
    $('status').textContent=e.userMessage||'연결을 확인해 주세요.';
   }finally{buttons.forEach(b=>b.disabled=false)}
  }
- $('ask').onsubmit=e=>{e.preventDefault();run(async()=>{
-  ticket=(await post('download-request',{email:$('email').value.trim()})).ticket;page('login');$('otp').focus();
- })};
- $('reset').onclick=clear;
  $('login').onsubmit=e=>{e.preventDefault();run(async()=>{
-  session=await post('admin-login',{ticket,code:$('otp').value});
-  ticket='';page('panel');$('pair').textContent=session.pairing;
-  hideTimer=setTimeout(()=>$('pair').textContent='만료됨',600000);
-  timer=setTimeout(clear,1800000);
+  token=(await post('admin-login',{email:$('email').value.trim(),code:$('code').value})).token;
+  page('panel');timer=setTimeout(clear,1800000);
  })};
- $('apk').onclick=()=>run(async()=>{await downloadApp({adminToken:session.token});$('status').textContent='다운로드를 시작했어요.'});
- $('logout').onclick=()=>run(async()=>{await post('admin-logout',{adminToken:session.token,pairing:session.pairing});clear()});
+ $('apk').onclick=()=>run(async()=>{await downloadApp({adminToken:token});$('status').textContent='다운로드를 시작했어요.'});
+ $('logout').onclick=()=>run(async()=>{await post('admin-logout',{adminToken:token});clear()});
  addEventListener('pagehide',clear);
 })();
