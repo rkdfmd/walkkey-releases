@@ -9,12 +9,12 @@
 <title>워크인아웃록 사용 안내</title>
 <link rel="icon" href="icon-s.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sign.woff2?v=045" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="car.avif" as="image" type="image/avif" fetchpriority="high">
 <script src="download.js?v=044" defer></script>
 <script src="app.js?v=044" defer></script>
 <style>
-@font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Walkinout Sign";src:url(sign.woff2?v=045) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--indigo:#4a5bcb;--lilac:#e7dcf8;--ink:#2a1630}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
@@ -181,6 +181,7 @@ footer p:first-child{font:400 26px "Walkinout Sign",sans-serif;color:var(--cream
 #real .phone{box-shadow:0 0 0 1px #5a568a,0 24px 40px #2a163077}
 .tickets li{padding-top:128px;-webkit-mask:radial-gradient(circle 13px at 0 104px,transparent 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,transparent 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 104px,transparent 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,transparent 96%,#000) 100% 0/51% 100% no-repeat}
 .hd{position:absolute;inset:0 0 auto;height:104px;padding:24px 22px;background:var(--indigo);border-bottom:3px dashed #fff}.tickets .hd .i{width:56px;height:56px;color:var(--cream);margin:0}
+@media(min-width:1021px){#install .tickets{grid-template-columns:repeat(6,1fr)}#install .tickets li{grid-column:span 2}#install .tickets li:nth-child(n+4){grid-column:span 3}}@media(min-width:640px) and (max-width:1020px){#install .tickets li:last-child{grid-column:1/-1}}
 .tickets li:nth-child(2) .hd{background:var(--apricot)}.tickets li:nth-child(3) .hd{background:var(--coral)}.tickets li:nth-child(4) .hd{background:var(--ink)}
 .tickets li:nth-child(2) .hd .i,.tickets li:nth-child(3) .hd .i{color:var(--ink)}
 .tickets li::before{z-index:1;top:22px;color:#fff;opacity:.85}
@@ -343,7 +344,8 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>테스터 코드로 파일을 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></i><h3>설치 누르기</h3><p>이미 쓰고 있다면 지우지 말고 그 위에 설치하세요. 차와 설정이 그대로 남아요.</p></li>
-  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i><h3>자동 차단 다시 켜기</h3><p>설치를 마쳤으면 되돌려 놓으세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>Play 프로텍트가 막으면 잠시 끄기</h3><p>처음 설치할 때 Google Play 프로텍트가 막을 수 있어요. 그때만 ‘Play 프로텍트로 앱 검사’를 끄고 다시 설치하세요.</p><span class="path">Play 스토어 → 프로필 → Play 프로텍트 → 설정(톱니바퀴)</span></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i><h3>끈 것 다시 켜기</h3><p>설치를 마쳤으면 Play 프로텍트와 보안 위험 자동 차단을 바로 다시 켜세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
  </ol>
 </div></section>
 
