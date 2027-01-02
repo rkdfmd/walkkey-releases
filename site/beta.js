@@ -22,20 +22,28 @@
   show('bar',S.mode==='open'&&S.cap>0);if(S.cap)$('bar').firstChild.style.width=(S.cap-S.left)/S.cap*100+'%';
   $('notice').textContent=S.notice||'';show('notice',!!S.notice);
   $('shutT').textContent=S.mode==='down'?'잠시 뒤에 다시 열어 주세요':S.mode==='soon'?'신청은 준비 중이에요':'다음 모집을 기다려 주세요';
-  $('shutP').textContent=S.mode==='down'?'신청 서버에 연결하지 못했어요. 인터넷 연결도 확인해 주세요.':S.mode==='soon'?'신청이 열리면 이 페이지에서 바로 신청할 수 있어요. 그동안 휴대폰이 되는지 먼저 확인해 보세요.':'모집을 다시 시작하면 이 페이지에서 신청할 수 있어요.';
+  $('shutP').textContent=S.mode==='down'?'신청 서버에 연결하지 못했어요. 인터넷 연결도 확인해 주세요.':S.mode==='soon'?'신청이 열리면 이 페이지에서 바로 신청할 수 있어요. 지금은 휴대폰과 차량 조건을 확인할 수 있어요.':'모집을 다시 시작하면 이 페이지에서 신청할 수 있어요.';
   $('mailP').textContent=S.mode==='wait'?'지금은 대기 신청이에요. 자리가 나면 이 주소로 앱 받는 링크를 보내요.':'이 주소로 확인 번호와 앱 받는 링크를 보내요.';steps()}
  function load(){return fetch(API+'state').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S=j},function(){S={mode:'down'}}).then(seats)}
 
  function setPhone(p,box){phone=p&&p.ok?p.name:'';
-  if(!p)say(box);else say(box,p.ok?'ok':'no2',p.ok?p.name+', 참여할 수 있어요':p.name+'에서는 쓸 수 없어요',p.ok?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.');steps()}
+  if(!p)say(box);else say(box,p.ok?'ok':'no2',p.ok?p.name+', 휴대폰 조건을 충족해요':p.name+'에서는 쓸 수 없어요',p.ok?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.');steps()}
  function steps(){
   var on=S.mode==='open'||S.mode==='wait',typed=$('car').value==='x',car=typed?$('typed').value.trim():$('car').value,h=checked('hands');
   show('typedL',typed);if(done)return;
-  show('shut',!on&&S.mode!=='load');show('c2',on&&!!phone);
-  var ok=car&&$('year').value&&h==='y';
-  if(h==='n')say('carR','no2','이 차는 참여할 수 없어요','폰을 대야 열리는 차는 떨어져서 잠그고 여는 기능이 없어요.');
-  else if(ok&&typed)say('carR','','대기로 신청할 수 있어요','앱에 아직 없는 차라 개발자가 확인한 뒤 메일로 알려 드려요.');
-  else if(ok)say('carR','ok','참여할 수 있는 차예요','');else say('carR');
+  show('shut',!on&&S.mode!=='load');
+  var key=$('keyType').value,w=checked('wallet'),ok=car&&$('year').value&&key==='dk2'&&h==='y'&&w==='y';
+  show('keyChecks',key==='dk2');
+  if(key==='dk1')say('carR','no2','디지털 키 1은 지원하지 않아요','이번 베타는 디지털 키 2 차량만 신청할 수 있어요.');
+  else if(key==='touch')say('carR','no2','디지털 키 2 터치는 지원하지 않아요','차에 폰을 대야 하는 방식은 이번 베타에 참여할 수 없어요.');
+  else if(key==='none')say('carR','no2','디지털 키 2가 필요해요','스마트키만으로는 앱을 쓸 수 없어요.');
+  else if(key==='unknown')say('carR','','차량 옵션을 먼저 확인해 주세요','제조사에 디지털 키 2(UWB) 장착 여부를 문의하세요.');
+  else if(key==='dk2'&&h==='n')say('carR','no2','주머니에 넣은 채 열려야 해요','휴대폰의 UWB 설정과 디지털 키 등록을 확인해 주세요.');
+  else if(key==='dk2'&&w==='n')say('carR','no2','삼성월렛 알림 버튼이 필요해요','차 키 등록과 알림 설정을 확인한 뒤 다시 시도하세요.');
+  else if(ok&&typed)say('carR','','차량 검토가 필요해요','목록에 없는 차는 대기로 접수하고 개발자가 확인해요.');
+  else if(ok)say('carR','ok','차량 신청 조건을 충족해요',phone?'실제 동작은 차량 옵션에 따라 달라질 수 있어요.':'위에서 휴대폰도 확인해 주세요.');
+  else if(key==='dk2'&&h==='y'&&w==='y')say('carR','','차종과 연식을 선택해 주세요','');
+  else say('carR');
   show('c3',on&&!!phone&&!!ok&&!ticket);show('c4',on&&!!phone&&!!ok&&!!ticket)}
  function detect(){
   var ua=navigator.userAgent,d=navigator.userAgentData;
@@ -51,17 +59,25 @@
  for(var y=new Date().getFullYear()+1;y>=2020;y--)opt($('year'),y,y+'년식');
  function choose(){var v=$('phone').value,u=checked('uwb');show('uwbBox',v==='x');
   setPhone(v==='x'?(u?{name:'목록에 없는 기종',ok:u==='y'}:null):LIST.filter(function(p){return p.name===v})[0],'phoneR');
-  if(v==='x'&&u)say('phoneR',u==='y'?'ok':'no2',u==='y'?'참여할 수 있어요':'이 휴대폰에서는 쓸 수 없어요',u==='y'?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.')}
+  if(v==='x'&&u)say('phoneR',u==='y'?'ok':'no2',u==='y'?'휴대폰 조건을 충족해요':'이 휴대폰에서는 쓸 수 없어요',u==='y'?'UWB가 있는 휴대폰이에요.':'UWB가 없어서 폰을 꺼내지 않고는 문을 여닫을 수 없어요.')}
  $('phone').onchange=choose;document.querySelectorAll('[name=uwb]').forEach(function(r){r.onchange=choose});
  $('other').onclick=function(){show('other',false);show('pickBox',true);say('auto');choose();$('phone').focus()};
- $('car').onchange=$('year').onchange=$('typed').oninput=steps;document.querySelectorAll('[name=hands]').forEach(function(r){r.onchange=steps});
+ function vehicleChanged(){
+  document.querySelectorAll('[name=hands],[name=wallet]').forEach(function(r){r.checked=false});
+  steps();
+ }
+ $('car').onchange=$('year').onchange=$('typed').oninput=$('keyType').onchange=vehicleChanged;
+ document.querySelectorAll('[name=hands],[name=wallet]').forEach(function(r){r.onchange=steps});
+ function freeze(on){
+  document.querySelectorAll('#c1 input,#c1 select,#other,#c2 input,#c2 select').forEach(function(el){el.disabled=on});
+ }
 
  $('go').onsubmit=function(ev){ev.preventDefault();fail('e3');var m=$('email').value.trim();
   if(!m||!$('email').checkValidity()){fail('e3','메일 주소를 다시 확인해 주세요.');return $('email').focus()}
   if(!$('safety').checked||!$('consent').checked)return fail('e3','두 가지 모두 읽고 표시해 주세요.');
-  busy($('send'),'보내고 있어요');
-  post('apply',{phone:phone,car:$('car').value==='x'?$('typed').value:$('car').value,year:+$('year').value,hands:checked('hands')==='y',email:m,safety:true,consent:true,website:$('website').value,source:source}).then(function(r){ticket=r.ticket;$('to').textContent=m;$('code').value='';fail('e4');steps();$('code').focus()},function(e){fail('e3',e.error);if(e.why==='closed')load()}).then(function(){busy($('send'))})};
- $('again').onclick=function(){ticket='';steps();$('email').focus()};
+  freeze(true);busy($('send'),'보내고 있어요');
+  post('apply',{phone:phone,car:$('car').value==='x'?$('typed').value:$('car').value,year:+$('year').value,hands:checked('hands')==='y',keyType:$('keyType').value,wallet:checked('wallet')==='y',email:m,safety:true,consent:true,website:$('website').value,source:source}).then(function(r){ticket=r.ticket;$('to').textContent=m;$('code').value='';fail('e4');steps();$('code').focus()},function(e){freeze(false);fail('e3',e.error);if(e.why==='closed')load()}).then(function(){busy($('send'))})};
+ $('again').onclick=function(){freeze(false);ticket='';steps();$('email').focus()};
  $('conf').onsubmit=function(ev){ev.preventDefault();fail('e4');var c=$('code').value.replace(/\D/g,'');if(c.length!==6)return fail('e4','6자리 숫자를 적어 주세요.');
   busy($('done'),'확인하고 있어요');
   post('confirm',{ticket:ticket,code:c}).then(function(r){done=true;['c1','c2','c3','c4'].forEach(function(i){show(i,false)});

@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="car.avif" as="image" type="image/avif" fetchpriority="high">
-<script src="app.js" defer></script>
+<script src="app.js?v=auth1" defer></script>
 <style>
 @font-face{font-family:"Walkinout Sign";src:url(sign.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#15142a;--asphalt:#23223f;--raised:#312f55;--cream:#fff4e4;--haze:#c3bdd9;--apricot:#ffb05c;--coral:#ff8a75;--moon:#a9b8ff;--indigo:#4a5bcb;--lilac:#e7dcf8;--ink:#2a1630}
@@ -216,6 +216,18 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
  #setup aside{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(min-width:640px) and (max-width:860px){.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.t3 li>h3,.t3 li>p{margin-inline:18px}.t3 h3{font-size:22px}}
+#download{color:var(--cream);scroll-margin:20px;background:var(--asphalt);border-radius:28px;margin:24px 0;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+#download [hidden]{display:none!important}
+#download h3{font-size:24px;line-height:1.4;margin-bottom:10px}
+#download p{color:var(--haze)}
+#download .btn,#download input{display:block;font:inherit;font-weight:700;border:0;width:100%;margin-top:10px}
+#download .btn{background:var(--apricot);cursor:pointer}
+#download .btn:disabled{opacity:.7;cursor:wait}
+#download input{background:var(--night);border:2px solid #7d78a8;border-radius:16px;color:var(--cream);padding:12px}
+#download #dlError{color:#ffb3a5}
+#download #dlReset{color:var(--apricot);background:none;border:0;padding:12px 0 0;text-decoration:underline;font:inherit;cursor:pointer}
+#download #dlInfo{margin-top:10px}
+@media(max-width:760px){#download{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -245,7 +257,7 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
   <div class="walk"><div class="lane"><input type="range" id="pos" min="0" max="100" value="100" step="1" aria-valuetext="차 앞"></div><div class="ends"><span>멀리</span><label for="pos">손잡이를 끌어 걸어 보세요</label><span>차 앞</span></div></div>
   <div class="intro">
    <p class="big">삼성월렛 디지털 키 알림의 버튼을 대신 눌러 주는 갤럭시 앱이에요. 폰을 꺼내지 않고 차에서 내려 걸어가면 돼요.</p>
-   <div class="btns"><a class="btn" id="apk" href="https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk">앱 내려받기</a><a class="btn sub" href="/beta">베타 참여 신청하기</a></div>
+   <div class="btns"><a class="btn" id="apk" href="#download">앱 내려받기</a><a class="btn sub" href="/beta">베타 참여 신청하기</a></div>
    <p class="ver" id="ver">갤럭시 폰, 디지털 키 2가 있는 차, 삼성월렛이 필요해요. <a href="#need">자세히 보기</a></p>
   </div>
  </div>
@@ -262,7 +274,9 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
   <li class="apricot"><svg class="art" viewBox="0 0 340 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="--b:#5d6bd8;--h:#8a97f3"><circle cx="170" cy="120" r="150" fill="#ffbf7c"/><circle cx="170" cy="120" r="112" fill="#ffd09c"/><circle cx="170" cy="120" r="76" fill="#ffe2bf"/><use href="#suv" x="42" y="22" width="256" height="192"/></svg><h3>디지털 키 2가 있는 차</h3><p>차를 살 때 고르는 옵션인 경우가 많아요. 손잡이에 폰을 대서 여는 ‘디지털 키 2 터치’는 떨어져서 잠그고 여는 기능이 없어 쓸 수 없어요.</p></li>
   <li class="lilac"><svg class="art" viewBox="0 0 340 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="74" cy="58" r="84" fill="#d5c3f1"/><g transform="rotate(-7 170 110)"><rect x="72" y="26" width="200" height="126" rx="20" fill="#ff8a75"/><path d="M72 100V46q0-20 20-20h160q20 0 20 20z" fill="#ffa595"/></g><g transform="rotate(4 170 110)"><rect x="76" y="50" width="196" height="126" rx="20" fill="#2a1630"/><circle cx="116" cy="86" r="15" fill="none" stroke="#ffb05c" stroke-width="8"/><path d="M131 86h54M170 86v14M184 86v11" stroke="#ffb05c" stroke-width="8" stroke-linecap="round"/><path d="M222 74q14 12 0 26M236 66q22 20 0 42" fill="none" stroke="#fff4e4" stroke-width="6" stroke-linecap="round"/></g><path d="M44 126h84q10 0 13 10a30 30 0 0 0 58 0q3-10 13-10h84q18 0 18 18v90H26v-90q0-18 18-18z" fill="#4a5bcb"/><path d="M44 126h84q10 0 13 10a30 30 0 0 0 58 0q3-10 13-10h84q18 0 18 18v4h-96a46 46 0 0 1-94 0H26v-4q0-18 18-18z" fill="#6d7ce6"/></svg><h3>삼성월렛에 등록한 차 키</h3><p>자동차 회사 앱에서 디지털 키를 만들고 삼성월렛에 넣어 두세요.</p></li>
  </ul>
- <div class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><p><strong>가장 쉬운 확인 방법</strong> 폰을 들고 차 옆에 서세요. 삼성월렛 차량 알림에 문을 잠그는 버튼이 보이면 쓸 수 있어요.</p></div>
+ <div class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><p><strong>가장 쉬운 확인 방법</strong> 스마트키 없이 폰만 가지고 차 옆에서 삼성월렛 차량 알림의 잠금·해제 버튼을 확인하세요.</p></div>
+ <div class="tip"><p><strong>디지털 키 1 차량</strong>이번 베타는 삼성월렛에 등록한 디지털 키 2의 알림 버튼을 사용해요. 디지털 키 1과 디지털 키 2 터치는 지원하지 않아요.</p></div>
+ <div class="tip"><p><strong>순정 워크어웨이 락이 있는 차량</strong>차에서 내려 멀어지면 이미 스스로 잠기는 차라면 앱의 ‘멀어지면 잠금’을 꺼 두세요. 두 기능을 함께 쓰면 어떤 쪽이 잠갔는지 구분하기 어려워요.</p></div>
 </div></section>
 
 <section id="safe"><div class="w split">
@@ -298,7 +312,7 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 
 <section id="beta"><div class="w">
  <div><h2>내 차에서 먼저 써 보실 분</h2>
- <p class="lead">베타 테스터를 찾고 있어요. 휴대폰 기종을 고르면 UWB가 되는지 바로 알려 드려요. 신청하면 테스터 번호와 설치 방법을 메일로 보내요.</p>
+ <p class="lead">베타 테스터를 찾고 있어요. 휴대폰과 차량의 참여 조건을 각각 확인하세요. 테스터로 확정되면 설치 안내를 메일로 보내요.</p>
  <a class="btn" href="/beta">참여 신청하기</a></div>
  <ol><li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><b>휴대폰 확인</b></li><li><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><b>차 확인</b></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><b>메일로 받은 번호 적기</b></li></ol>
 </div></section>
@@ -306,9 +320,25 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 <section id="install"><div class="w">
  <h2>설치하기</h2>
  <p class="lead">Play 스토어에 없는 앱이라 파일로 설치해요. 휴대폰에서 이 페이지를 열고 따라 하세요.</p>
+ <div id="download" role="region" aria-labelledby="dlTitle">
+  <div><h3 id="dlTitle">앱 내려받기</h3>
+   <p>관리자와 확정된 베타 테스터만 받을 수 있어요. 등록된 메일로 다운로드 전용 코드를 받아 주세요. 테스터 번호나 신청 확인 번호는 사용할 수 없어요.</p>
+   <a href="/beta">베타 참여 신청하기</a>
+  </div>
+  <div>
+   <form id="dlAsk"><label for="dlEmail">등록한 메일 주소</label>
+    <input id="dlEmail" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required>
+    <button class="btn" id="dlSend">인증코드 받기</button></form>
+   <form id="dlGet" hidden><label for="dlCode">다운로드 인증코드</label>
+    <input id="dlCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="숫자 6자리" required>
+    <button class="btn" id="dlStart">인증하고 내려받기</button>
+    <button type="button" id="dlReset">메일 변경 또는 코드 다시 받기</button></form>
+   <p id="dlInfo" role="status"></p><p id="dlError" role="alert"></p>
+  </div>
+ </div>
  <ol class="tickets">
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></i><h3>보안 위험 자동 차단 잠시 끄기</h3><p>켜져 있으면 파일로 받은 앱을 설치할 수 없어요.</p><span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span></li>
-  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>맨 위의 ‘앱 내려받기’를 누르고, 다 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
+  <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></i><h3>파일 받아서 열기</h3><p>메일 인증 후 파일을 받으면 알림이나 ‘내 파일’의 다운로드에서 여세요. 출처를 허용하라는 창이 나오면 허용하고 돌아오세요.</p></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></i><h3>설치 누르기</h3><p>이미 쓰고 있다면 지우지 말고 그 위에 설치하세요. 차와 설정이 그대로 남아요.</p></li>
   <li><i class="hd"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i><h3>자동 차단 다시 켜기</h3><p>설치를 마쳤으면 되돌려 놓으세요. 다음에 앱을 업데이트할 때 설치가 막히면 다시 잠시 꺼 주세요.</p></li>
  </ol>
@@ -344,7 +374,7 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
  <div class="two">
   <ol class="stairs">
    <li><h3>감지만 켜고 타 보기</h3><p>홈에서 ‘감지 켜기’만 누르고 평소처럼 타고 내려요. 차에는 아무 요청도 하지 않아요.</p><p>차 옆에서 ‘기록’의 ‘전부’를 눌러 ‘월렛 알림’ 줄에 <b>버튼: 잠금</b>이 보이는지 확인하세요. 버튼이 없거나 ‘인증 필요’라고 나오면 자동으로 잠글 수 없는 차예요.</p></li>
-   <li><h3>‘멀어지면 잠금’ 켜기</h3><p>차 문을 닫고 걸어간 다음 잠겼는지 돌아보세요. 며칠 동안은 차가 보이는 곳에서 확인하는 게 좋아요.</p></li>
+   <li><h3>‘멀어지면 잠금’ 켜기</h3><p>순정 워크어웨이 락을 쓰면 이 단계는 건너뛰세요. 차 문을 닫고 걸어간 다음 잠겼는지 돌아보세요. 며칠 동안은 차가 보이는 곳에서 확인하는 게 좋아요.</p></li>
    <li><h3>‘빠른 잠금’ 켜기</h3><p>3m쯤에서 잠그고 싶을 때만 켜세요. 끄면 5~6m쯤에서 잠가요. 켜면 차 옆에서 짐을 꺼내거나 트렁크에 가는 동안 잠길 수 있어요.</p></li>
    <li><h3>‘다가오면 해제’ 켜기</h3><p>마지막에, 필요할 때만 켜세요. 집이나 사무실이 주차한 곳과 가까우면 켜지 마세요.</p></li>
   </ol>
@@ -401,7 +431,7 @@ footer{padding-top:0}.end{position:relative;overflow:hidden;background:linear-gr
 </div></section>
 </main>
 
-<footer><div class="end"><svg class="sc" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff4e4"><circle cx="663" cy="87" r="1.3"/><circle cx="1333" cy="34" r="1"/><circle cx="1097" cy="58" r="1.3"/><circle cx="1193" cy="39" r="2"/><circle cx="439" cy="29" r="1"/><circle cx="888" cy="224" r="1"/><circle cx="492" cy="56" r="2"/><circle cx="869" cy="40" r="2"/><circle cx="253" cy="124" r="2"/><circle cx="1284" cy="308" r="1"/><circle cx="1181" cy="309" r="1.3"/><circle cx="101" cy="123" r="1"/><circle cx="1140" cy="78" r="1.3"/><circle cx="858" cy="83" r="2"/><circle cx="241" cy="302" r="1.3"/><circle cx="1147" cy="102" r="1"/><circle cx="1191" cy="302" r="2"/><circle cx="384" cy="200" r="1"/><circle cx="1121" cy="42" r="2"/><circle cx="122" cy="326" r="1"/><circle cx="1016" cy="282" r="1.3"/><circle cx="643" cy="248" r="2"/><circle cx="928" cy="195" r="1.3"/><circle cx="508" cy="102" r="2"/><circle cx="499" cy="51" r="2"/><circle cx="614" cy="278" r="1.3"/><circle cx="703" cy="239" r="1.3"/><circle cx="1247" cy="47" r="1"/><circle cx="1048" cy="224" r="1"/><circle cx="700" cy="87" r="1.3"/><circle cx="863" cy="30" r="2"/><circle cx="158" cy="295" r="2"/><circle cx="642" cy="184" r="2"/><circle cx="717" cy="314" r="1.3"/><circle cx="1187" cy="243" r="1"/><circle cx="191" cy="148" r="1.3"/><circle cx="1427" cy="43" r="1"/><circle cx="1436" cy="168" r="2"/><circle cx="1183" cy="238" r="1.3"/><circle cx="790" cy="187" r="1"/><circle cx="945" cy="191" r="1"/><circle cx="1251" cy="69" r="1.3"/><circle cx="120" cy="121" r="1.3"/><circle cx="264" cy="136" r="1.3"/><circle cx="800" cy="264" r="1"/><circle cx="340" cy="239" r="1.3"/></g><path d="M0 400V300L180 210 330 290 520 180 760 300 940 220 1130 300 1290 200 1440 280V400z" fill="#262a6b"/><path d="M0 400v-47h81v47zM141 400v-73h68v73zM269 400v-41h83v41zM366 400v-74h54v74zM480 400v-65h89v65zM583 400v-33h84v33zM667 400v-43h50v43zM731 400v-68h68v68zM799 400v-36h55v36zM914 400v-40h90v40zM1004 400v-49h79v49zM1097 400v-52h56v52zM1167 400v-44h86v44zM1253 400v-77h71v77zM1338 400v-76h74v76zM1412 400v-71h76v71z" fill="#1b1d50"/><path d="M66 367h6v9h-6zM189 341h6v9h-6zM153 363h6v9h-6zM171 363h6v9h-6zM189 363h6v9h-6zM281 373h6v9h-6zM299 373h6v9h-6zM528 349h6v9h-6zM492 371h6v9h-6zM510 371h6v9h-6zM528 371h6v9h-6zM546 371h6v9h-6zM595 381h6v9h-6zM697 371h6v9h-6zM761 346h6v9h-6zM944 374h6v9h-6zM1070 365h6v9h-6zM1233 370h6v9h-6zM1283 337h6v9h-6zM1283 381h6v9h-6zM1350 360h6v9h-6zM1368 360h6v9h-6zM1386 360h6v9h-6zM1350 382h6v9h-6zM1424 365h6v9h-6z" fill="#ffc67d"/></svg><i class="moon"></i><div class="w"><a class="btn" id="apk2" href="https://raw.githubusercontent.com/rkdfmd/walkkey-releases/main/walkkey.apk">앱 내려받기</a><a class="btn sub" href="/beta">베타 참여 신청하기</a><picture><source srcset="car.avif" type="image/avif"><img src="car.webp" width="1100" height="515" loading="lazy" alt=""></picture></div></div><div class="w">
+<footer><div class="end"><svg class="sc" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff4e4"><circle cx="663" cy="87" r="1.3"/><circle cx="1333" cy="34" r="1"/><circle cx="1097" cy="58" r="1.3"/><circle cx="1193" cy="39" r="2"/><circle cx="439" cy="29" r="1"/><circle cx="888" cy="224" r="1"/><circle cx="492" cy="56" r="2"/><circle cx="869" cy="40" r="2"/><circle cx="253" cy="124" r="2"/><circle cx="1284" cy="308" r="1"/><circle cx="1181" cy="309" r="1.3"/><circle cx="101" cy="123" r="1"/><circle cx="1140" cy="78" r="1.3"/><circle cx="858" cy="83" r="2"/><circle cx="241" cy="302" r="1.3"/><circle cx="1147" cy="102" r="1"/><circle cx="1191" cy="302" r="2"/><circle cx="384" cy="200" r="1"/><circle cx="1121" cy="42" r="2"/><circle cx="122" cy="326" r="1"/><circle cx="1016" cy="282" r="1.3"/><circle cx="643" cy="248" r="2"/><circle cx="928" cy="195" r="1.3"/><circle cx="508" cy="102" r="2"/><circle cx="499" cy="51" r="2"/><circle cx="614" cy="278" r="1.3"/><circle cx="703" cy="239" r="1.3"/><circle cx="1247" cy="47" r="1"/><circle cx="1048" cy="224" r="1"/><circle cx="700" cy="87" r="1.3"/><circle cx="863" cy="30" r="2"/><circle cx="158" cy="295" r="2"/><circle cx="642" cy="184" r="2"/><circle cx="717" cy="314" r="1.3"/><circle cx="1187" cy="243" r="1"/><circle cx="191" cy="148" r="1.3"/><circle cx="1427" cy="43" r="1"/><circle cx="1436" cy="168" r="2"/><circle cx="1183" cy="238" r="1.3"/><circle cx="790" cy="187" r="1"/><circle cx="945" cy="191" r="1"/><circle cx="1251" cy="69" r="1.3"/><circle cx="120" cy="121" r="1.3"/><circle cx="264" cy="136" r="1.3"/><circle cx="800" cy="264" r="1"/><circle cx="340" cy="239" r="1.3"/></g><path d="M0 400V300L180 210 330 290 520 180 760 300 940 220 1130 300 1290 200 1440 280V400z" fill="#262a6b"/><path d="M0 400v-47h81v47zM141 400v-73h68v73zM269 400v-41h83v41zM366 400v-74h54v74zM480 400v-65h89v65zM583 400v-33h84v33zM667 400v-43h50v43zM731 400v-68h68v68zM799 400v-36h55v36zM914 400v-40h90v40zM1004 400v-49h79v49zM1097 400v-52h56v52zM1167 400v-44h86v44zM1253 400v-77h71v77zM1338 400v-76h74v76zM1412 400v-71h76v71z" fill="#1b1d50"/><path d="M66 367h6v9h-6zM189 341h6v9h-6zM153 363h6v9h-6zM171 363h6v9h-6zM189 363h6v9h-6zM281 373h6v9h-6zM299 373h6v9h-6zM528 349h6v9h-6zM492 371h6v9h-6zM510 371h6v9h-6zM528 371h6v9h-6zM546 371h6v9h-6zM595 381h6v9h-6zM697 371h6v9h-6zM761 346h6v9h-6zM944 374h6v9h-6zM1070 365h6v9h-6zM1233 370h6v9h-6zM1283 337h6v9h-6zM1283 381h6v9h-6zM1350 360h6v9h-6zM1368 360h6v9h-6zM1386 360h6v9h-6zM1350 382h6v9h-6zM1424 365h6v9h-6z" fill="#ffc67d"/></svg><i class="moon"></i><div class="w"><a class="btn" id="apk2" href="#download">앱 내려받기</a><a class="btn sub" href="/beta">베타 참여 신청하기</a><picture><source srcset="car.avif" type="image/avif"><img src="car.webp" width="1100" height="515" loading="lazy" alt=""></picture></div></div><div class="w">
  <p>워크인아웃록</p>
  <p>휴대폰 메뉴 이름은 One UI 버전에 따라 조금 다를 수 있어요.</p>
  <p>화면 속 쏘렌토 사진은 기아 제품 이미지이고 저작권은 기아에 있어요. 배경을 지우고 크기를 바꿨어요.</p>
